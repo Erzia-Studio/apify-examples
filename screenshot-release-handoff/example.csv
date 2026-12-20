@@ -1,0 +1,4 @@
+reference,ok,stabilization,queue
+a,true,full,visual_check
+b,true,partial,manual_review
+c,false,,failure_log
