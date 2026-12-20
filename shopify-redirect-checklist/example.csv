@@ -1,0 +1,4 @@
+old_url,expected_url,finalUrl,status,result
+https://shop.example/old-coffee,https://shop.example/products/coffee,https://shop.example/products/coffee,200,expected
+https://shop.example/old-tea,https://shop.example/products/tea,https://shop.example/,200,wrong_target
+https://shop.example/old-mugs,https://shop.example/products/mugs,,timeout,unverified
