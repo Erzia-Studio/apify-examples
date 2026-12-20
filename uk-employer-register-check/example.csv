@@ -1,0 +1,4 @@
+input_index,evidence,decision
+0,known_legal_entity_and_sic,attach_dated_evidence
+1,unresolved_trading_name,manual_review
+2,newer_register_older_reference,manual_review
