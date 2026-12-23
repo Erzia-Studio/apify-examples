@@ -1,0 +1,11 @@
+{
+  "asOf": "2026-01-02T12:03:00Z",
+  "observations": [
+    {"vertical":"catalog18","channel":"catalog","key":{"operator":"demo","region":"US","plan":"starter"},"observed_at":"2026-01-02T12:00:00Z","evidence_id":"US-starter-0","status":"observed","values":{"currency":"USD","regular_price":"19","billing_period":"month"}},
+    {"vertical":"catalog18","channel":"partner_catalog","key":{"operator":"demo","region":"US","plan":"starter"},"observed_at":"2026-01-02T12:02:00Z","evidence_id":"US-starter-1","status":"observed","values":{"currency":"USD","regular_price":"19","billing_period":"month"}},
+    {"vertical":"catalog18","channel":"catalog","key":{"operator":"demo","region":"US","plan":"pro"},"observed_at":"2026-01-02T12:00:00Z","evidence_id":"US-pro-0","status":"observed","values":{"currency":"USD","regular_price":"49","billing_period":"month"}},
+    {"vertical":"catalog18","channel":"partner_catalog","key":{"operator":"demo","region":"US","plan":"pro"},"observed_at":"2026-01-02T12:02:00Z","evidence_id":"US-pro-1","status":"observed","values":{"currency":"USD","regular_price":"54","billing_period":"month"}},
+    {"vertical":"catalog18","channel":"catalog","key":{"operator":"demo","region":"GB","plan":"pro"},"observed_at":"2026-01-02T12:00:00Z","evidence_id":"GB-pro-0","status":"observed","values":{"currency":"GBP","regular_price":"45","billing_period":"month"}},
+    {"vertical":"catalog18","channel":"partner_catalog","key":{"operator":"demo","region":"GB","plan":"pro"},"observed_at":"2026-01-02T12:02:00Z","evidence_id":"GB-pro-1","status":"observed","values":{"currency":"GBP","regular_price":"45","billing_period":"year"}}
+  ]
+}

@@ -1,0 +1,13 @@
+# Catch partner subscription price and billing-period mismatches
+
+Your approved catalog says $49 per month. The partner export says $54. A second plan has the same amount but switched from monthly to annual. Before a pricing release, check both differences without treating a monthly amount as an annual one.
+
+1. Open [Subscription Catalog Price QA](https://apify.com/erzia/subscription-catalog-price-qa). Copy `asOf` and `observations` from the synthetic `input.json` into the corresponding Input fields. The sample is normalized JSON, not a CSV upload.
+
+2. Before starting, review the Actor’s live Pricing tab and your run’s memory and spending limit. At the observed Free-tier rate, one 1 GB start is $0.002 and each emitted row is $0.001: three rows cost $0.005 in Actor events. Your Apify plan may have separate charges.
+
+3. After a complete run, open the Dataset and inspect `comparisons.partner_catalog`. US Pro flags `regular_price`; GB Pro flags `billing_period` and leaves `regular_price` unknown. US Starter shows no detected differences but remains incomplete because promotion fields were omitted. Incomplete does not mean approved.
+
+4. To repeat for your next pricing release, replace the sample with two authorized, normalized exports and set `asOf` to the report time. Keep operator, region and plan identifiers aligned; review each unknown field before relying on the report.
+
+The Actor compares observations you supply. It does not fetch partner websites, convert currencies, or apply edits to a catalog. The included output is from a local test of the same input, not a cloud run.
