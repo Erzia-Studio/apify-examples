@@ -21,7 +21,7 @@ Read back the rows you expected to save, then advance the baseline only when del
 
 ## Run the two-store example
 
-[Open the prefilled example on Apify](https://apify.com/erzia/google-play-app-store-review-monitor/examples/track-new-edited-app-reviews). It checks up to 50 recent US reviews per store. At the listed rates and default memory, a first run saving 100 reviews costs $0.0075; a repeat that saves no changes costs $0.0005. The CSV below shows the output format; use the Actor's Input form to run the example.
+[Open the prefilled example on Apify](https://apify.com/erzia/google-play-app-store-review-monitor/examples/track-new-edited-app-reviews). It checks up to 50 recent US reviews per store. At the listed rates and default memory, saving 100 reviews costs $0.0075; a repeat that saves no changes costs $0.0005. Before using this as a baseline, check `SUMMARY.snapshotReady`. If a storefront reaches its requested review limit, the run can return rows without producing a `SNAPSHOT`. Keep the previous complete snapshot if you have one; otherwise treat the run as a one-off sample. The CSV below shows the output format; use the Actor's Input form to run the example.
 
 [See Erzia Studio’s Google Play & App Store Reviews monitor](https://apify.com/erzia/google-play-app-store-review-monitor).
 
