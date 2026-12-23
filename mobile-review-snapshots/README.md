@@ -19,6 +19,10 @@ If you're writing rows into a database, use `(store, appId, reviewId)` as the ro
 
 Read back the rows you expected to save, then advance the baseline only when delivery is complete and `snapshotReady` is true. Otherwise keep the previous snapshot. In the synthetic example below, Android goes to review, iOS is unknown, and the saved baseline stays where it was.
 
+## Run the two-store example
+
+[Open the prefilled example on Apify](https://apify.com/erzia/google-play-app-store-review-monitor/examples/track-new-edited-app-reviews). It checks up to 50 recent US reviews per store. At the listed rates and default memory, a first run saving 100 reviews costs $0.0075; a repeat that saves no changes costs $0.0005. The CSV below shows the output format; use the Actor's Input form to run the example.
+
 [See Erzia Studio’s Google Play & App Store Reviews monitor](https://apify.com/erzia/google-play-app-store-review-monitor).
 
 Prepared by Erzia Studio with AI assistance. Example data is synthetic.
