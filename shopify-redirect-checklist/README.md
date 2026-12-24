@@ -4,6 +4,12 @@ Export your Shopify redirects, then create two columns: `old_url` and `expected_
 
 Example: `/old-coffee → /products/coffee` (200): expected target. `/old-tea → /` (200): wrong target if you expected `/products/tea`. `/old-mugs → timeout`: unverified. A 200 tells you how the endpoint responded, not whether the destination was correct. The expected-vs-actual comparison is a separate step, not a feature of the actor.
 
+## Open the ready-to-copy Apify example
+
+[Check redirects after a site migration](https://apify.com/erzia/url-status-checker/examples/check-redirects-after-a-site-migration) opens the published Apify Example Task, not a blank Actor form. It has `GET` and **Only problems** off, so passing HTTP responses are included. Copy it, replace the demo URLs with pages you are authorized to check, and review pricing and your spending limit before pressing Start. Opening the example does not run your audit.
+
+For the wrong-destination check, keep your approved map alongside the export. The ready-to-copy task returns the observed URL; the checklist or local comparison tool decides whether that destination is correct. Keep separate snapshots for the first release check and the recheck after fixes, rather than repeatedly running the entire map.
+
 Compare two checker exports without making any requests: [download the local comparison tool and sample files](compare-runs/README.md).
 
 ## Turn the comparison into a handoff sheet
