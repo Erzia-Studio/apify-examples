@@ -1,0 +1,19 @@
+{
+  "adapterNote": "Synthetic adapter example only; not a verified Actor Dataset schema.",
+  "approvedMap": [
+    { "oldUrl": "https://old.example.test/catalog", "expectedUrl": "https://new.example.test/catalog" },
+    { "oldUrl": "https://old.example.test/help", "expectedUrl": "https://new.example.test/help" },
+    { "oldUrl": "https://old.example.test/pricing", "expectedUrl": "https://new.example.test/pricing" },
+    { "oldUrl": "https://old.example.test/contact", "expectedUrl": "https://new.example.test/contact" }
+  ],
+  "urlStatusRows": [
+    { "url": "https://old.example.test/catalog", "ok": true, "status": 200, "finalUrl": "https://new.example.test/catalog", "error": null },
+    { "url": "https://old.example.test/help", "ok": true, "status": 200, "finalUrl": "https://new.example.test/", "error": null },
+    { "url": "https://old.example.test/pricing", "ok": false, "status": 503, "finalUrl": "https://new.example.test/pricing", "error": "synthetic upstream error" },
+    { "url": "https://old.example.test/contact", "ok": true, "status": 200, "finalUrl": "https://new.example.test/contact", "error": null }
+  ],
+  "screenshotRows": [
+    { "url": "https://new.example.test/catalog", "ok": true, "status": 200, "finalUrl": "https://new.example.test/catalog", "fileUrl": "synthetic://capture/catalog.png", "capturedAt": "2026-12-24T10:00:00Z", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "stabilization": "full", "stabilizationNotes": [] },
+    { "url": "https://new.example.test/contact", "ok": true, "status": 200, "finalUrl": "https://new.example.test/contact", "fileUrl": "synthetic://capture/contact.png", "capturedAt": "2026-12-24T10:02:00Z", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "stabilization": "partial", "stabilizationNotes": ["synthetic_style_fallback"] }
+  ]
+}

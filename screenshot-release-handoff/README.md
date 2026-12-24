@@ -28,3 +28,5 @@ Example: `ok: true` and `stabilization: full` means the saved file is a candidat
 Prepared by Erzia Studio with AI assistance. Example data is synthetic.
 
 [Illustrative fixture](example.csv).
+
+[Use the combined redirect and screenshot example](../migration-release-handoff/README.md) to select approved release destinations and sort existing capture evidence.
