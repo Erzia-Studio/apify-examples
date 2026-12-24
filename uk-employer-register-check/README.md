@@ -11,3 +11,5 @@ Prepared by Erzia Studio with AI assistance. Example data is synthetic.
 [Illustrative fixture](example.csv).
 
 [See the verified 23–24 December register comparison](history-example.md). It uses two preserved official editions and reports aggregate changes, not licence decisions.
+
+[Try the offline ATS evidence adapter](ats-handoff/README.md) to join a shortlist by exact company number while keeping missing or incomplete evidence visible.
