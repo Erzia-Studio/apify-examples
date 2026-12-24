@@ -9,3 +9,5 @@ Example: a known legal entity matches the register and has a recorded SIC code. 
 Prepared by Erzia Studio with AI assistance. Example data is synthetic.
 
 [Illustrative fixture](example.csv).
+
+[See the verified 23–24 December register comparison](history-example.md). It uses two preserved official editions and reports aggregate changes, not licence decisions.
