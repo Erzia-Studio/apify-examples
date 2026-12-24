@@ -4,6 +4,8 @@ Export your Shopify redirects, then create two columns: `old_url` and `expected_
 
 Example: `/old-coffee → /products/coffee` (200): expected target. `/old-tea → /` (200): wrong target if you expected `/products/tea`. `/old-mugs → timeout`: unverified. A 200 tells you how the endpoint responded, not whether the destination was correct. The expected-vs-actual comparison is a separate step, not a feature of the actor.
 
+Compare two checker exports without making any requests: [download the local comparison tool and sample files](compare-runs/README.md).
+
 ## Turn the comparison into a handoff sheet
 
 In the [synthetic fixture](example.csv), columns B, C and D hold the expected URL, observed final URL and final HTTP status. Add a new column and use this formula in row 2, then fill it down:
