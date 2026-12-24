@@ -1,0 +1,22 @@
+[
+  {
+    "old_url": "https://shop.example/old-tea",
+    "expected_url": "https://shop.example/products/tea"
+  },
+  {
+    "old_url": "https://shop.example/old-coffee",
+    "expected_url": "https://shop.example/products/coffee"
+  },
+  {
+    "old_url": "https://shop.example/old-cups",
+    "expected_url": "https://shop.example/products/cups"
+  },
+  {
+    "old_url": "https://shop.example/old-bags",
+    "expected_url": "https://shop.example/products/bags"
+  },
+  {
+    "old_url": "https://shop.example/old-pans",
+    "expected_url": "https://shop.example/products/pans"
+  }
+]
