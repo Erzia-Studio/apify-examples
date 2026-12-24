@@ -1,0 +1,523 @@
+{
+  "contractVersion": 1,
+  "notice": "Synthetic decision fixtures. decisionInput and expectedDecision model downstream business logic and are not Apify Dataset items or evidence of a cloud run. Null dataset fields means the Store metadata used did not expose a schema.",
+  "cases": [
+    {
+      "actor": "erzia/url-status-checker",
+      "task": "Find a Shopify migration redirect that ends in HTTP 200 on the wrong page",
+      "actorInput": {
+        "urls": [
+          {
+            "url": "https://shop.example/old-tea"
+          }
+        ],
+        "method": "GET",
+        "onlyProblems": false
+      },
+      "sourceMode": "synthetic-actor-input",
+      "datasetTopLevelFields": null,
+      "decisionInput": {
+        "expectedUrl": "https://shop.example/products/tea",
+        "finalUrl": "https://shop.example/",
+        "status": 200
+      },
+      "expectedDecision": "wrong_target"
+    },
+    {
+      "actor": "erzia/google-play-app-store-review-monitor",
+      "task": "Keep the previous review snapshot when one store fails",
+      "actorInput": null,
+      "sourceMode": "authorized-export-only",
+      "datasetTopLevelFields": [
+        "change",
+        "store",
+        "markets",
+        "rating",
+        "title",
+        "text",
+        "date",
+        "version",
+        "reply",
+        "appId",
+        "country",
+        "reviewId"
+      ],
+      "decisionInput": {
+        "sourceStatuses": [
+          "short_feed",
+          "source_error"
+        ],
+        "snapshotReady": false,
+        "delivered": true
+      },
+      "expectedDecision": "keep_previous_snapshot"
+    },
+    {
+      "actor": "erzia/uk-visa-sponsors-by-industry",
+      "task": "Don't reject an employer because a partial shortlist has no match",
+      "actorInput": {
+        "industries": [
+          "software"
+        ],
+        "towns": [
+          "London"
+        ],
+        "routes": [
+          "Skilled Worker"
+        ],
+        "maxResults": 5
+      },
+      "sourceMode": "synthetic-actor-input",
+      "datasetTopLevelFields": [
+        "companyName",
+        "companyNumber",
+        "town",
+        "rating",
+        "route",
+        "sicCodes",
+        "industries",
+        "routes",
+        "licences",
+        "matchedNameIndices",
+        "matchBasis",
+        "registerDate",
+        "companiesHouseDate",
+        "companyUrl",
+        "registerUrl",
+        "source",
+        "licenceUrl"
+      ],
+      "decisionInput": {
+        "matchCount": 0,
+        "coverageComplete": false
+      },
+      "expectedDecision": "unresolved"
+    },
+    {
+      "actor": "erzia/googleplay-reviews-scraper",
+      "task": "Send a new low rating with no app version to manual triage",
+      "actorInput": null,
+      "sourceMode": "authorized-export-only",
+      "datasetTopLevelFields": null,
+      "decisionInput": {
+        "rating": 2,
+        "previousRating": 4,
+        "version": null
+      },
+      "expectedDecision": "unknown_version_queue"
+    },
+    {
+      "actor": "erzia/appstore-reviews-scraper",
+      "task": "Report a failed storefront as unknown rather than zero",
+      "actorInput": null,
+      "sourceMode": "authorized-export-only",
+      "datasetTopLevelFields": null,
+      "decisionInput": {
+        "storefronts": [
+          {
+            "market": "US",
+            "status": "complete",
+            "count": 12
+          },
+          {
+            "market": "GB",
+            "status": "complete",
+            "count": 0
+          },
+          {
+            "market": "CA",
+            "status": "source_error"
+          }
+        ]
+      },
+      "expectedDecision": [
+        {
+          "market": "US",
+          "count": 12
+        },
+        {
+          "market": "GB",
+          "count": 0
+        },
+        {
+          "market": "CA",
+          "count": null
+        }
+      ]
+    },
+    {
+      "actor": "erzia/website-screenshot",
+      "task": "Route a saved PNG with partial stabilization to manual review",
+      "actorInput": {
+        "urls": [
+          {
+            "url": "https://example.com"
+          }
+        ],
+        "device": "desktop",
+        "format": "png",
+        "fullPage": true,
+        "stableCapture": true,
+        "timeoutSeconds": 30
+      },
+      "sourceMode": "synthetic-actor-input",
+      "datasetTopLevelFields": null,
+      "decisionInput": {
+        "ok": true,
+        "stabilization": "partial"
+      },
+      "expectedDecision": "manual_review"
+    },
+    {
+      "actor": "erzia/telegram-channel-analytics",
+      "task": "Count known visible views in an owner export without inventing unique reach",
+      "actorInput": null,
+      "sourceMode": "authorized-export-only",
+      "datasetTopLevelFields": null,
+      "decisionInput": {
+        "posts": [
+          {
+            "ref": "demo-a",
+            "visibleViews": 42
+          },
+          {
+            "ref": "demo-b",
+            "visibleViews": null
+          }
+        ]
+      },
+      "expectedDecision": {
+        "reportedViewSum": 42,
+        "postsWithViews": 1,
+        "totalPosts": 2,
+        "uniqueReach": null
+      }
+    },
+    {
+      "actor": "erzia/casino-offer-qa",
+      "task": "Find a deposit mismatch without calling an unavailable channel a mismatch",
+      "actorInput": {
+        "observations": [
+          {
+            "vertical": "casino",
+            "channel": "website",
+            "key": {
+              "operator": "demo",
+              "region": "TEST",
+              "offer": "welcome"
+            },
+            "observed_at": "2026-01-02T12:00:00Z",
+            "evidence_id": "sample-1",
+            "status": "observed",
+            "values": {
+              "currency": "EUR",
+              "min_deposit": "20.00"
+            }
+          },
+          {
+            "vertical": "casino",
+            "channel": "telegram_channel",
+            "key": {
+              "operator": "demo",
+              "region": "TEST",
+              "offer": "welcome"
+            },
+            "observed_at": "2026-01-02T12:01:00Z",
+            "evidence_id": "sample-2",
+            "status": "observed",
+            "values": {
+              "currency": "EUR",
+              "min_deposit": "30"
+            }
+          },
+          {
+            "vertical": "casino",
+            "channel": "telegram_group",
+            "key": {
+              "operator": "demo",
+              "region": "TEST",
+              "offer": "welcome"
+            },
+            "observed_at": "2026-01-02T12:01:00Z",
+            "evidence_id": "sample-3",
+            "status": "unavailable",
+            "values": {}
+          },
+          {
+            "vertical": "casino",
+            "channel": "mini_app",
+            "key": {
+              "operator": "demo",
+              "region": "TEST",
+              "offer": "welcome"
+            },
+            "observed_at": "2026-01-02T12:02:00Z",
+            "evidence_id": "sample-4",
+            "status": "observed",
+            "values": {
+              "currency": "EUR",
+              "min_deposit": "20"
+            }
+          }
+        ],
+        "asOf": "2026-01-02T12:03:00Z"
+      },
+      "sourceMode": "synthetic-actor-input",
+      "datasetTopLevelFields": [
+        "vertical",
+        "key",
+        "as_of",
+        "baseline",
+        "coverage",
+        "comparisons"
+      ],
+      "decisionInput": {
+        "approved": "20.00",
+        "observed": "30.00",
+        "otherStatus": "unavailable"
+      },
+      "expectedDecision": {
+        "minimumDeposit": "different",
+        "otherChannel": "unknown"
+      }
+    },
+    {
+      "actor": "erzia/sportsbook-odds-feed-qa",
+      "task": "Treat 1.90 and 1.9 as equal and exclude an older quote from the comparison",
+      "actorInput": {
+        "observations": [
+          {
+            "vertical": "sportsbook",
+            "channel": "feed",
+            "key": {
+              "operator": "demo",
+              "region": "TEST",
+              "event": "E1",
+              "market": "total",
+              "selection": "over",
+              "line": "2.5",
+              "odds_format": "decimal"
+            },
+            "observed_at": "2026-01-02T12:00:00Z",
+            "evidence_id": "sample-5",
+            "status": "observed",
+            "values": {
+              "price": "1.90"
+            }
+          },
+          {
+            "vertical": "sportsbook",
+            "channel": "website",
+            "key": {
+              "operator": "demo",
+              "region": "TEST",
+              "event": "E1",
+              "market": "total",
+              "selection": "over",
+              "line": "2.5",
+              "odds_format": "decimal"
+            },
+            "observed_at": "2026-01-02T12:01:00Z",
+            "evidence_id": "sample-6",
+            "status": "observed",
+            "values": {
+              "price": "1.9"
+            }
+          },
+          {
+            "vertical": "sportsbook",
+            "channel": "telegram_channel",
+            "key": {
+              "operator": "demo",
+              "region": "TEST",
+              "event": "E1",
+              "market": "total",
+              "selection": "over",
+              "line": "2.5",
+              "odds_format": "decimal"
+            },
+            "observed_at": "2026-01-02T11:45:00Z",
+            "evidence_id": "sample-7",
+            "status": "observed",
+            "values": {
+              "price": "2.30"
+            }
+          },
+          {
+            "vertical": "sportsbook",
+            "channel": "mini_app",
+            "key": {
+              "operator": "demo",
+              "region": "TEST",
+              "event": "E1",
+              "market": "total",
+              "selection": "over",
+              "line": "2.5",
+              "odds_format": "decimal"
+            },
+            "observed_at": "2026-01-02T12:02:00Z",
+            "evidence_id": "sample-8",
+            "status": "observed",
+            "values": {
+              "price": "1.9"
+            }
+          }
+        ],
+        "asOf": "2026-01-02T12:03:00Z"
+      },
+      "sourceMode": "synthetic-actor-input",
+      "datasetTopLevelFields": [
+        "vertical",
+        "key",
+        "as_of",
+        "baseline",
+        "coverage",
+        "comparisons"
+      ],
+      "decisionInput": {
+        "feed": "1.90",
+        "website": "1.9",
+        "ageGapSeconds": 900,
+        "maxSkewSeconds": 300
+      },
+      "expectedDecision": {
+        "feedVsWebsite": "same",
+        "olderChannel": "not_comparable"
+      }
+    },
+    {
+      "actor": "erzia/subscription-catalog-price-qa",
+      "task": "Flag a monthly-to-annual billing change even when the amount stays the same",
+      "actorInput": {
+        "asOf": "2026-01-02T12:03:00Z",
+        "observations": [
+          {
+            "vertical": "catalog18",
+            "channel": "catalog",
+            "key": {
+              "operator": "demo",
+              "region": "US",
+              "plan": "starter"
+            },
+            "observed_at": "2026-01-02T12:00:00Z",
+            "evidence_id": "US-starter-0",
+            "status": "observed",
+            "values": {
+              "currency": "USD",
+              "regular_price": "19",
+              "billing_period": "month"
+            }
+          },
+          {
+            "vertical": "catalog18",
+            "channel": "partner_catalog",
+            "key": {
+              "operator": "demo",
+              "region": "US",
+              "plan": "starter"
+            },
+            "observed_at": "2026-01-02T12:02:00Z",
+            "evidence_id": "US-starter-1",
+            "status": "observed",
+            "values": {
+              "currency": "USD",
+              "regular_price": "19",
+              "billing_period": "month"
+            }
+          },
+          {
+            "vertical": "catalog18",
+            "channel": "catalog",
+            "key": {
+              "operator": "demo",
+              "region": "US",
+              "plan": "pro"
+            },
+            "observed_at": "2026-01-02T12:00:00Z",
+            "evidence_id": "US-pro-0",
+            "status": "observed",
+            "values": {
+              "currency": "USD",
+              "regular_price": "49",
+              "billing_period": "month"
+            }
+          },
+          {
+            "vertical": "catalog18",
+            "channel": "partner_catalog",
+            "key": {
+              "operator": "demo",
+              "region": "US",
+              "plan": "pro"
+            },
+            "observed_at": "2026-01-02T12:02:00Z",
+            "evidence_id": "US-pro-1",
+            "status": "observed",
+            "values": {
+              "currency": "USD",
+              "regular_price": "54",
+              "billing_period": "month"
+            }
+          },
+          {
+            "vertical": "catalog18",
+            "channel": "catalog",
+            "key": {
+              "operator": "demo",
+              "region": "GB",
+              "plan": "pro"
+            },
+            "observed_at": "2026-01-02T12:00:00Z",
+            "evidence_id": "GB-pro-0",
+            "status": "observed",
+            "values": {
+              "currency": "GBP",
+              "regular_price": "45",
+              "billing_period": "month"
+            }
+          },
+          {
+            "vertical": "catalog18",
+            "channel": "partner_catalog",
+            "key": {
+              "operator": "demo",
+              "region": "GB",
+              "plan": "pro"
+            },
+            "observed_at": "2026-01-02T12:02:00Z",
+            "evidence_id": "GB-pro-1",
+            "status": "observed",
+            "values": {
+              "currency": "GBP",
+              "regular_price": "45",
+              "billing_period": "year"
+            }
+          }
+        ]
+      },
+      "sourceMode": "synthetic-actor-input",
+      "datasetTopLevelFields": [
+        "vertical",
+        "key",
+        "as_of",
+        "baseline",
+        "coverage",
+        "comparisons"
+      ],
+      "decisionInput": {
+        "first": {
+          "amount": "45",
+          "period": "month"
+        },
+        "second": {
+          "amount": "45",
+          "period": "year"
+        }
+      },
+      "expectedDecision": {
+        "billingPeriod": "different",
+        "directPriceComparison": "unknown"
+      }
+    }
+  ]
+}
