@@ -1,0 +1,42 @@
+{
+  "vacancies": [
+    {
+      "vacancy_ref": "role-01",
+      "company_number": "00123456"
+    },
+    {
+      "vacancy_ref": "role-02",
+      "company_number": "SC321098"
+    },
+    {
+      "vacancy_ref": "role-03",
+      "company_number": "01234000"
+    },
+    {
+      "vacancy_ref": "role-04",
+      "company_number": 123456
+    },
+    {
+      "vacancy_ref": "role-05",
+      "company_number": "00123456"
+    }
+  ],
+  "evidence": {
+    "complete": false,
+    "registerDate": "2026-12-24",
+    "rows": [
+      {
+        "companyNumber": "00123456",
+        "registerDate": "2026-12-24"
+      },
+      {
+        "companyNumber": "SC321098",
+        "registerDate": "2026-12-24"
+      },
+      {
+        "companyNumber": "SC321098",
+        "registerDate": "2026-12-24"
+      }
+    ]
+  }
+}
