@@ -48,16 +48,20 @@ class PublicExampleContracts(unittest.TestCase):
             ])
             rows = list(reader)
         self.assertEqual(len({row["old_url"] for row in rows}), len(rows))
-        self.assertTrue({"expected", "wrong_target", "unverified"} <=
+        self.assertTrue({"expected", "wrong_target", "broken", "unverified"} <=
                         {row["result"] for row in rows})
         for row in rows:
             with self.subTest(old_url=row["old_url"]):
                 self.assertTrue(row["old_url"] and row["expected_url"])
                 status = int(row["status"]) if row["status"].isdigit() else 0
-                if not row["finalUrl"] or not 200 <= status < 300:
+                if not row["finalUrl"]:
                     value = "unverified"
-                else:
+                elif status in (404, 410):
+                    value = "broken"
+                elif 200 <= status < 300:
                     value = "expected" if row["expected_url"] == row["finalUrl"] else "wrong_target"
+                else:
+                    value = "unverified"
                 self.assertEqual(row["result"], value)
 
     def test_catalog_join_and_evidence(self):
