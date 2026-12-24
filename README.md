@@ -2,6 +2,8 @@
 
 Choose a task below. Open the guide and inspect its synthetic example first; you don't need to run an Actor to follow the walkthrough. The Store links go directly to the matching Actor, where you can check its inputs and current pricing.
 
+[See ten buyer tasks with downloadable input and expected decisions](buyer-tasks/README.md). The examples can be reviewed without running an Actor.
+
 | What you want to do | Walkthrough and fixture | Actor on Apify Store |
 | --- | --- | --- |
 | Triage low-star Android reviews after a release | [Guide](google-play-release-triage/README.md). One app, one locale; keep ratings in the baseline and filter downstream. | [Open Actor](https://apify.com/erzia/googleplay-reviews-scraper) |
