@@ -9,12 +9,12 @@ Example: `/old-coffee → /products/coffee` (200): expected target. `/old-tea �
 In the [synthetic fixture](example.csv), columns B, C and D hold the expected URL, observed final URL and final HTTP status. Add a new column and use this formula in row 2, then fill it down:
 
 ```text
-=IF(OR(B2="",C2="",NOT(IFERROR(AND(VALUE(D2)>=200,VALUE(D2)<300),FALSE))),"unverified",IF(EXACT(B2,C2),"expected","wrong_target"))
+=IFERROR(IF(OR(B2="",C2=""),"unverified",IF(OR(VALUE(D2)=404,VALUE(D2)=410),"broken",IF(AND(VALUE(D2)>=200,VALUE(D2)<300),IF(EXACT(B2,C2),"expected","wrong_target"),"unverified"))),"unverified")
 ```
 
-The fixture should give one row of each kind: `expected`, `wrong_target`, and `unverified`. The formula is meant for results where the status describes the **final** response. Do not treat an unfollowed redirect, a timeout, or a missing observed URL as a pass. Import URL columns as text, and check that each requested URL joins to exactly one observation before you apply the formula. Put duplicate or missing matches aside for review.
+The six rows should give one `expected`, one `wrong_target`, two `broken`, and two `unverified`. Keep **Only problems** off in the Actor: otherwise a wrong destination that returns HTTP 200 can be missing from the results. The formula is meant for results where the status describes the **final** response. Do not treat an unfollowed redirect, a timeout, or a missing observed URL as a pass. Import URL columns as text, and check that each requested URL joins to exactly one observation before you apply the formula. Put duplicate or missing matches aside for review.
 
-For a handoff, start with the `wrong_target` rows and keep the expected and actual URLs side by side. Keep `unverified` in a separate rerun queue. The comparison is case-sensitive; normalize the host in both lists first if you need to, but don't lowercase paths or discard query parameters by default.
+For a handoff, put `wrong_target` and `broken` in the fix list and keep the expected and actual URLs side by side. With a confirmed final response and a single matched row, HTTP 404 or 410 is `broken`; rate limits, server errors and incomplete checks stay `unverified` for a separate rerun. The comparison is case-sensitive; normalize the host in both lists first if you need to, but don't lowercase paths or discard query parameters by default.
 
 [See Erzia Studio’s Bulk URL Status Checker](https://apify.com/erzia/url-status-checker).
 
