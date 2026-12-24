@@ -15,3 +15,5 @@ Use this when a signed-off price list goes to a partner and you need a release d
 4. To repeat for your next pricing release, replace the sample with two authorized, normalized exports and set `asOf` to the report time. Keep operator, region and plan identifiers aligned; review each unknown field before relying on the report.
 
 The Actor compares observations you supply. It does not fetch partner websites, convert currencies, or apply edits to a catalog. The included output is from a local test of the same input, not a cloud run.
+
+[Convert two authorized CSV exports to an Actor input](csv-preflight/README.md) with the offline preflight adapter and synthetic fixture.
