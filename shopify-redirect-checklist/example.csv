@@ -2,3 +2,6 @@ old_url,expected_url,finalUrl,status,result
 https://shop.example/old-coffee,https://shop.example/products/coffee,https://shop.example/products/coffee,200,expected
 https://shop.example/old-tea,https://shop.example/products/tea,https://shop.example/,200,wrong_target
 https://shop.example/old-mugs,https://shop.example/products/mugs,,timeout,unverified
+https://shop.example/old-cases,https://shop.example/products/cases,https://shop.example/products/cases,404,broken
+https://shop.example/old-bags,https://shop.example/products/bags,https://shop.example/products/bags,410,broken
+https://shop.example/old-cups,https://shop.example/products/cups,https://shop.example/products/cups,429,unverified
