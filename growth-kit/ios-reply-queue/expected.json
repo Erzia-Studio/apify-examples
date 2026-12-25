@@ -1,0 +1,16 @@
+{
+  "versions": {
+    "9.2": {
+      "negative": 1,
+      "unanswered": 1
+    },
+    "9.1": {
+      "negative": 1,
+      "unanswered": 0
+    },
+    "unassigned": {
+      "negative": 1,
+      "unanswered": 0
+    }
+  }
+}

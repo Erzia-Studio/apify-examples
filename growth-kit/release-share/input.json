@@ -1,0 +1,27 @@
+{
+  "authorized": true,
+  "before": {
+    "scope": "pair-A US all 7d",
+    "complete": true,
+    "android": [
+      1,
+      20
+    ],
+    "ios": [
+      1,
+      10
+    ]
+  },
+  "after": {
+    "scope": "pair-A US all 7d",
+    "complete": true,
+    "android": [
+      4,
+      20
+    ],
+    "ios": [
+      2,
+      20
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+[
+  [
+    "rows",
+    [],
+    {
+      "stage": false,
+      "issues.lab-a": [
+        "missing"
+      ]
+    }
+  ],
+  [
+    "rows",
+    [
+      [
+        "lab-a",
+        1767355140,
+        "1.80"
+      ],
+      [
+        "lab-b",
+        1767355140,
+        "1.80"
+      ],
+      [
+        "lab-c",
+        1767355140,
+        "1.80"
+      ]
+    ],
+    {
+      "stage": true
+    }
+  ],
+  [
+    "rows.0.2",
+    "NaN",
+    null
+  ],
+  [
+    "rows.0.1",
+    1767355201,
+    {
+      "issues.lab-a": [
+        "duplicate",
+        "future"
+      ]
+    }
+  ]
+]

@@ -1,0 +1,32 @@
+[
+  [
+    "rows.0.2",
+    true,
+    {
+      "versions.9_DOT_2.unanswered": 0
+    }
+  ],
+  [
+    "rows",
+    [],
+    null
+  ],
+  [
+    "rows.1.2",
+    "no",
+    null
+  ],
+  [
+    "rows",
+    [
+      [
+        "9.2",
+        5,
+        false
+      ]
+    ],
+    {
+      "versions": {}
+    }
+  ]
+]

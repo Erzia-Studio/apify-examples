@@ -1,0 +1,30 @@
+[
+  {
+    "release": "v4",
+    "url": "https://release.example/start",
+    "finalUrl": "https://release.example/start",
+    "file": "0.png",
+    "owner": "DESIGN",
+    "reasons": []
+  },
+  {
+    "release": "v4",
+    "url": "https://release.example/pay",
+    "finalUrl": "https://release.example/pay",
+    "file": "1.png",
+    "owner": "QA",
+    "reasons": [
+      "stability"
+    ]
+  },
+  {
+    "release": "v4",
+    "url": "https://release.example/help",
+    "finalUrl": "https://release.example/start",
+    "file": "2.png",
+    "owner": "QA",
+    "reasons": [
+      "destination"
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "authorized": true,
+  "rows": [
+    [
+      "9.2",
+      1,
+      false
+    ],
+    [
+      "9.1",
+      2,
+      true
+    ],
+    [
+      "9.2",
+      5,
+      false
+    ],
+    [
+      null,
+      1,
+      true
+    ]
+  ]
+}

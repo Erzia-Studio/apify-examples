@@ -1,0 +1,34 @@
+{
+  "release": "v4",
+  "targets": {
+    "https://release.example/start": "https://release.example/start",
+    "https://release.example/pay": "https://release.example/pay",
+    "https://release.example/help": "https://release.example/help"
+  },
+  "captures": [
+    {
+      "url": "https://release.example/start",
+      "device": "mobile",
+      "file": "0.png",
+      "ok": true,
+      "finalUrl": "https://release.example/start",
+      "stabilization": "full"
+    },
+    {
+      "url": "https://release.example/pay",
+      "device": "mobile",
+      "file": "1.png",
+      "ok": true,
+      "finalUrl": "https://release.example/pay",
+      "stabilization": "partial"
+    },
+    {
+      "url": "https://release.example/help",
+      "device": "mobile",
+      "file": "2.png",
+      "ok": true,
+      "finalUrl": "https://release.example/start",
+      "stabilization": "full"
+    }
+  ]
+}
