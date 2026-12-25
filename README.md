@@ -14,6 +14,8 @@ Choose a task below. Open the guide and inspect its synthetic example first; you
 | Attach evidence to a UK employer match | [Guide](uk-employer-register-check/README.md). Start with a legal name or Companies House number; keep the source dates. | [Open Actor](https://apify.com/erzia/uk-visa-sponsors-by-industry) |
 | Catch subscription price and billing-period mismatches | [Guide and sample](subscription-catalog-qa/README.md). Compare authorized catalog exports; keep incomplete rows separate from matches. | [Open Actor input](https://apify.com/erzia/subscription-catalog-price-qa/input-schema) |
 
+**Using n8n?** [Check Shopify migration readiness from two redirect exports](shopify-redirect-checklist/n8n-acceptance/README.md). Import the workflow and preview the audit and repair CSVs without running an Actor.
+
 Before trying a live run, check pricing and your account limits. Keep the first input small. Nothing in this repository runs an Actor automatically.
 
 [Integration notes](integrations/README.md). Prepared by Erzia Studio with AI assistance.

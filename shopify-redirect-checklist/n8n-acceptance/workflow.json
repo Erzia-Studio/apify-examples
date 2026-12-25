@@ -1,0 +1,385 @@
+{
+  "name": "Shopify redirect migration gate: critical routes, owner repair queues and evidence CSVs",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ab3f1fe2-1e1a-469f-9a88-3ef18d0f1110",
+      "name": "Start manual audit",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"mapRevision\": \"migration-v1\",\n  \"approvedMap\": [\n    {\n      \"old_url\": \"https://old.example/coffee\",\n      \"expected_url\": \"https://new.example/coffee\"\n    },\n    {\n      \"old_url\": \"https://old.example/tea\",\n      \"expected_url\": \"https://new.example/tea\",\n      \"priority\": \"critical\",\n      \"owner\": \"Storefront\"\n    },\n    {\n      \"old_url\": \"https://old.example/cups\",\n      \"expected_url\": \"https://new.example/cups\",\n      \"owner\": \"Storefront\"\n    },\n    {\n      \"old_url\": \"https://old.example/bags\",\n      \"expected_url\": \"https://new.example/bags\",\n      \"owner\": \"Storefront\"\n    },\n    {\n      \"old_url\": \"https://old.example/grinders\",\n      \"expected_url\": \"https://new.example/grinders\"\n    },\n    {\n      \"old_url\": \"https://old.example/filters\",\n      \"expected_url\": \"https://new.example/filters\",\n      \"priority\": \"critical\",\n      \"owner\": \"Platform\"\n    },\n    {\n      \"old_url\": \"https://old.example/scales\",\n      \"expected_url\": \"https://new.example/scales\",\n      \"owner\": \"Platform\"\n    },\n    {\n      \"old_url\": \"https://old.example/spoons\",\n      \"expected_url\": \"https://new.example/spoons\"\n    }\n  ],\n  \"before\": {\n    \"mapRevision\": \"migration-v1\",\n    \"capturedAt\": \"2026-10-01T09:00:00Z\",\n    \"rows\": [\n      {\n        \"url\": \"https://old.example/coffee\",\n        \"finalUrl\": \"https://new.example/coffee\",\n        \"status\": 200,\n        \"error\": null\n      },\n      {\n        \"url\": \"https://old.example/tea\",\n        \"finalUrl\": \"https://new.example/tea\",\n        \"status\": 200,\n        \"error\": null\n      },\n      {\n        \"url\": \"https://old.example/cups\",\n        \"finalUrl\": \"https://new.example/cups\",\n        \"status\": 404,\n        \"error\": null\n      },\n      {\n        \"url\": \"https://old.example/bags\",\n        \"finalUrl\": \"https://new.example/\",\n        \"status\": 200,\n        \"error\": null\n      },\n      {\n        \"url\": \"https://old.example/grinders\",\n        \"finalUrl\": \"https://new.example/\",\n        \"status\": 200,\n        \"error\": null\n      },\n      {\n        \"url\": \"https://old.example/filters\",\n        \"finalUrl\": \"https://new.example/filters\",\n        \"status\": 200,\n        \"error\": null\n      },\n      {\n        \"url\": \"https://old.example/scales\",\n        \"finalUrl\": \"https://new.example/scales\",\n        \"status\": 200,\n        \"error\": null\n      },\n      {\n        \"url\": \"https://old.example/spoons\",\n        \"finalUrl\": \"https://new.example/spoons\",\n        \"status\": 200,\n        \"error\": null\n      }\n    ],\n    \"source\": \"synthetic\"\n  },\n  \"after\": {\n    \"mapRevision\": \"migration-v1\",\n    \"capturedAt\": \"2026-10-08T09:00:00Z\",\n    \"rows\": [\n      {\n        \"url\": \"https://old.example/coffee\",\n        \"finalUrl\": \"https://new.example/coffee\",\n        \"status\": 200,\n        \"error\": null\n      },\n      {\n        \"url\": \"https://old.example/tea\",\n        \"finalUrl\": \"https://new.example/\",\n        \"status\": 200,\n        \"error\": null\n      },\n      {\n        \"url\": \"https://old.example/cups\",\n        \"finalUrl\": \"https://new.example/cups\",\n        \"status\": 200,\n        \"error\": null\n      },\n      {\n        \"url\": \"https://old.example/bags\",\n        \"finalUrl\": \"https://new.example/bags\",\n        \"status\": 404,\n        \"error\": null\n      },\n      {\n        \"url\": \"https://old.example/grinders\",\n        \"finalUrl\": \"https://new.example/grinders\",\n        \"status\": 429,\n        \"error\": null\n      },\n      {\n        \"url\": \"https://old.example/scales\",\n        \"finalUrl\": \"https://new.example/scales\",\n        \"status\": 200,\n        \"error\": null\n      },\n      {\n        \"url\": \"https://old.example/scales\",\n        \"finalUrl\": \"https://new.example/scales\",\n        \"status\": 200,\n        \"error\": null\n      },\n      {\n        \"url\": \"https://old.example/spoons\",\n        \"finalUrl\": \"https://new.example/spoons\",\n        \"status\": 200,\n        \"error\": null\n      },\n      {\n        \"url\": \"https://old.example/other\",\n        \"finalUrl\": \"https://new.example/\",\n        \"status\": 200,\n        \"error\": null\n      }\n    ],\n    \"source\": \"synthetic\"\n  }\n}",
+        "options": {}
+      },
+      "id": "ab3f1fe2-1e1a-469f-9a88-3ef18d0f1111",
+      "name": "Approved map and two snapshots",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "function normalizeHttp(s) {\n if(typeof s!==\"string\"||s.length>2048||/[^\\x21-\\x7e]|[\\\\#]|%(?![0-9a-f]{2})/i.test(s))throw Error(\"Use an encoded absolute HTTP(S) URL without a fragment.\");\n const m=/^(https?):\\/\\/([a-z0-9.-]+)(?::([0-9]{1,5}))?([/?][^\\x00-\\x20]*)?$/i.exec(s);\n if(!m||!m[2].split(\".\").every(t=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(t)))throw Error(\"Use an HTTP(S) URL with an ASCII hostname and no credentials.\");\n const port=m[3]?Number(m[3]):0, scheme=m[1].toLowerCase();\n if(m[3]&&(!port||port>65535))throw Error(\"Invalid port.\");\n const suffix=m[4]||\"/\";\n return scheme+\"://\"+m[2].toLowerCase()+(port&&port!==(scheme===\"https\"?443:80)?\":\"+port:\"\")+(suffix.startsWith(\"?\")?\"/\"+suffix:suffix);\n}\nfunction strictUtc(value){\n const match=typeof value===\"string\"&&/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2})(?:\\.(\\d{1,3}))?Z$/.exec(value);\n if(!match)throw Error(\"Provide a valid UTC capture time.\");\n const canonical=match[1]+\".\"+(match[2]||\"\").padEnd(3,\"0\")+\"Z\", ms=Date.parse(canonical);\n if(!Number.isFinite(ms)||new Date(ms).toISOString()!==canonical)throw Error(\"Provide a real UTC calendar instant.\");\n return canonical;\n}\nfunction sourceOf(s) {\n if(s.source===undefined || s.source===null || s.source===\"\") return \"unknown\";\n if(![\"apify_export\",\"synthetic\",\"other_export\",\"unknown\"].includes(s.source)) throw Error(\"Use apify_export, synthetic, other_export or unknown as snapshot.source.\");\n return s.source;\n}\nfunction prepare(input) {\n const {mapRevision,approvedMap,before,after}=input;\n if(typeof mapRevision!==\"string\"||!mapRevision.trim()||mapRevision.length>80)throw Error(\"Supply a mapRevision (1–80 characters).\");\n const url=normalizeHttp;\n if(!Array.isArray(approvedMap)||!approvedMap.length||approvedMap.length>10000)throw Error(\"Provide between 1 and 10,000 approved map rows.\");\n const map=approvedMap.map(row=>{\n  const priority=Object.hasOwn(row,\"priority\")?row.priority:\"standard\";\n  if(![\"critical\",\"standard\"].includes(priority))throw Error(\"Map priority must be critical or standard.\");\n  const owner=row.owner===undefined||row.owner===null||row.owner===\"\"?\"Unassigned\":row.owner;\n  if(typeof owner!==\"string\"||!/^[A-Za-z0-9][A-Za-z0-9 ._-]{0,47}$/.test(owner)||owner!==owner.trim())throw Error(\"Owner must be a short team label without personal contact details.\");\n  return {old_url:url(row.old_url),expected_url:url(row.expected_url),priority,owner};\n });\n const ids=new Set(map.map(x=>x.old_url));\n if(ids.size!==map.length)throw Error(\"The approved map contains duplicate old URLs.\");\n function snapshot(s){\n  if(!s||s.mapRevision!==mapRevision||!Array.isArray(s.rows)||s.rows.length>20000)throw Error(\"Each snapshot needs the same approved map revision, a UTC timestamp and up to 20,000 rows.\");\n  const byOld={}; let extras=0;\n  for(const row of s.rows){\n   let key; try{key=url(row?.url);}catch{extras++; continue;}\n   if(!ids.has(key)){extras++; continue;}\n   const clean={finalUrl:row.finalUrl,status:row.status,error:row.error==null||row.error===\"\"?\"\":\"request_error\"};\n   if(Object.hasOwn(byOld,key)) byOld[key]=null; else byOld[key]=clean;\n  }\n  return {at:strictUtc(s.capturedAt),source:sourceOf(s),byOld,extras};\n }\n const base=snapshot(before),latest=snapshot(after);\n if(Date.parse(base.at)>=Date.parse(latest.at))throw Error(\"The before snapshot must be strictly older.\");\n return {mapRevision,map,base,latest};\n}\nreturn [{json:prepare($input.first().json)}];"
+      },
+      "id": "ab3f1fe2-1e1a-469f-9a88-3ef18d0f1112",
+      "name": "Validate map and join snapshots",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        540,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "function normalizeHttp(s) {\n if(typeof s!==\"string\"||s.length>2048||/[^\\x21-\\x7e]|[\\\\#]|%(?![0-9a-f]{2})/i.test(s))throw Error(\"Use an encoded absolute HTTP(S) URL without a fragment.\");\n const m=/^(https?):\\/\\/([a-z0-9.-]+)(?::([0-9]{1,5}))?([/?][^\\x00-\\x20]*)?$/i.exec(s);\n if(!m||!m[2].split(\".\").every(t=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(t)))throw Error(\"Use an HTTP(S) URL with an ASCII hostname and no credentials.\");\n const port=m[3]?Number(m[3]):0, scheme=m[1].toLowerCase();\n if(m[3]&&(!port||port>65535))throw Error(\"Invalid port.\");\n const suffix=m[4]||\"/\";\n return scheme+\"://\"+m[2].toLowerCase()+(port&&port!==(scheme===\"https\"?443:80)?\":\"+port:\"\")+(suffix.startsWith(\"?\")?\"/\"+suffix:suffix);\n}\nfunction audit(p){\n function check(run, row){\n  if(!Object.hasOwn(run.byOld,row.old_url))return {state:\"unverified\",reason:\"missing_row\",actual:\"\",status:\"\"};\n  const r=run.byOld[row.old_url];\n  if(!r)return {state:\"unverified\",reason:\"duplicate_rows\",actual:\"\",status:\"\"};\n  const status=typeof r.status===\"number\"?r.status:/^[1-5]\\d{2}$/.test(r.status??\"\")?Number(r.status):null;\n  let actual=\"\"; try{actual=normalizeHttp(r.finalUrl);}catch{}\n  if(r.error||!actual||!Number.isInteger(status)||status<100||status>599)return {state:\"unverified\",reason:r.error?\"request_error\":\"missing_final_response\",actual,status:status??\"\"};\n  if(status===404||status===410)return {state:\"broken\",reason:\"final_http_\"+status,actual,status};\n  if(status<200||status>=300)return {state:\"unverified\",reason:\"final_http_\"+status,actual,status};\n  return {state:actual===row.expected_url?\"expected\":\"wrong_target\",reason:actual===row.expected_url?\"matches_approved_target\":\"does_not_match_approved_target\",actual,status};\n }\n const rows=p.map.map(row=>{\n  const before=check(p.base,row),after=check(p.latest,row);\n  const change=before.state===\"unverified\"||after.state===\"unverified\"?\"unverified\":before.state===\"expected\"?after.state===\"expected\"?\"unchanged_pass\":\"new_issue\":after.state===\"expected\"?\"fixed\":\"still_open\";\n  return {...row,previous_status:before.status,previous_final_url:before.actual,previous_result:before.state,previous_reason:before.reason,current_status:after.status,current_final_url:after.actual,current_result:after.state,current_reason:after.reason,change};\n });\n const counts={unchanged_pass:0,new_issue:0,fixed:0,still_open:0,unverified:0}; const current={expected:0,wrong_target:0,broken:0,unverified:0};\n for(const r of rows){counts[r.change]++;current[r.current_result]++;}\n const confirmed=r=>[\"broken\",\"wrong_target\"].includes(r.current_result);\n const repairs=rows.filter(confirmed);\n const findings={current_confirmed_issues:repairs.length,new_confirmed_issues:repairs.filter(r=>r.change===\"new_issue\").length,confirmed_issues_with_unknown_baseline:repairs.filter(r=>r.previous_result===\"unverified\").length,current_unknown:current.unverified,comparison_unverified:counts.unverified,critical_current_unknown:rows.filter(r=>r.priority===\"critical\"&&r.current_result===\"unverified\").length,critical_comparison_unverified:rows.filter(r=>r.priority===\"critical\"&&r.change===\"unverified\").length,critical_confirmed_issues:repairs.filter(r=>r.priority===\"critical\").length};\n const owners=new Map();\n for(const row of rows){\n   const bucket=owners.get(row.owner)||{owner:row.owner,confirmed_repairs:0,new_confirmed_repairs:0,recollect_current:0,recollect_baseline:0,critical_unverified:0,critical_repairs:0};\n   if(confirmed(row)){bucket.confirmed_repairs++;if(row.change===\"new_issue\")bucket.new_confirmed_repairs++;if(row.priority===\"critical\")bucket.critical_repairs++;}\n   if(row.current_result===\"unverified\")bucket.recollect_current++;\n   if(row.previous_result===\"unverified\")bucket.recollect_baseline++;\n   if(row.priority===\"critical\"&&row.change===\"unverified\")bucket.critical_unverified++;\n   owners.set(row.owner,bucket);\n }\n const owner_queues=[...owners.values()].filter(b=>b.confirmed_repairs||b.recollect_current||b.recollect_baseline).sort((a,b)=>(b.critical_repairs+b.critical_unverified)-(a.critical_repairs+a.critical_unverified)||b.confirmed_repairs-a.confirmed_repairs||a.owner.localeCompare(b.owner));\n const gate_reason=repairs.length?\"confirmed_current_issue\":findings.critical_comparison_unverified?\"critical_evidence_missing\":counts.unverified?\"evidence_missing\":\"all_approved_comparisons_passed\";\n return {map_revision:p.mapRevision,previous_capture_utc:p.base.at,current_capture_utc:p.latest.at,previous_source:p.base.source,current_source:p.latest.source,source_attestation:\"self_reported_not_verified\",decision:current.wrong_target||current.broken?\"FAIL\":counts.unverified?\"INCONCLUSIVE\":\"PASS\",checked_map_rows:rows.length,current,changes:counts,excluded_rows:{before:p.base.extras,after:p.latest.extras},rows,repairs,findings,owner_queues,gate_reason};\n}\nreturn [{json:audit($input.first().json)}];"
+      },
+      "id": "ab3f1fe2-1e1a-469f-9a88-3ef18d0f1113",
+      "name": "Decide launch and explain changes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        820,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "function csv(rows,fields){\n\n const quote=(v)=>{let s=String(v??\"\");if(/^[\\s\\u0000-\\u001f]*[=+\\-@]|^[\\t\\r\\n]/.test(s))s=\"'\"+s;return '\"'+s.replace(/\"/g,'\"\"')+'\"';};\n return [fields.join(\",\"),...rows.map(r=>fields.map(f=>quote(r[f])).join(\",\"))].join(\"\\r\\n\")+\"\\r\\n\";\n}\n const fields=[\"priority\",\"owner\",\"old_url\",\"expected_url\",\"previous_status\",\"previous_final_url\",\"previous_result\",\"previous_reason\",\"current_status\",\"current_final_url\",\"current_result\",\"current_reason\",\"change\"];\nconst report=$input.first().json; const {rows,repairs,...summary}=report;\nconst binary=(rows,columns,fileName)=>({data:Buffer.from(csv(rows,columns),\"utf8\").toString(\"base64\"),mimeType:\"text/csv\",fileExtension:\"csv\",fileName});\nconst repairFields=[\"priority\",\"owner\",\"old_url\",\"expected_url\",\"current_status\",\"current_final_url\",\"current_result\",\"current_reason\",\"change\",\"repair_action\"];\nconst repairsUnique=[...new Map(repairs.map(r=>[r.old_url,{...r,repair_action:r.current_result===\"wrong_target\"?\"Point the old URL to the exact approved destination.\":\"Restore the missing destination or correct the redirect.\"}])).values()].sort((a,b)=>Number(b.priority===\"critical\")-Number(a.priority===\"critical\")||a.owner.localeCompare(b.owner)||a.old_url.localeCompare(b.old_url));\nreturn [{json:summary,binary:{report:binary(rows,fields,\"migration-acceptance.csv\"),repair:binary(repairsUnique,repairFields,\"migration-repair-queue.csv\")}}];\n"
+      },
+      "id": "ab3f1fe2-1e1a-469f-9a88-3ef18d0f1114",
+      "name": "Download acceptance CSV",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "width": 535,
+        "height": 365,
+        "color": 1,
+        "content": "## Shopify redirect migration acceptance\n### How it works\nUse this manual gate when a Shopify migration needs more than checking for a 200 response. The workflow compares two captures with an approved redirect map, routes the result to signoff, repair, or evidence collection, and prepares two downloadable CSVs.\n\n### Setup\nRun the included synthetic sample first: expect two confirmed issues (one new) and three unknown observations (one critical). Open the executed FAIL node and check both Binary outputs. No credentials are needed. To audit your own migration, replace the map and both captures in the input node.\n\n### Customization\nMark high-impact routes as critical and assign short team labels. Capture URLs outside the workflow with an authorized tool; it never calls a URL, sends an alert, or releases a change."
+      },
+      "id": "ab3f1fe2-1e1a-469f-9a88-3ef18d0f1120",
+      "name": "Guide 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -90,
+        -480
+      ]
+    },
+    {
+      "parameters": {
+        "width": 385,
+        "height": 218,
+        "color": 7,
+        "content": "## 1 · Set the approved map\nOpen **Approved map and two snapshots**. Enter absolute old and expected URLs. Choose `critical` or `standard` for priority (omitted means standard) and optionally a short team owner. Use the same approved map revision in both captures."
+      },
+      "id": "ab3f1fe2-1e1a-469f-9a88-3ef18d0f1121",
+      "name": "Guide 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        100,
+        -5
+      ]
+    },
+    {
+      "parameters": {
+        "width": 375,
+        "height": 218,
+        "color": 7,
+        "content": "## 2 · Check captured evidence\nPaste older results under **before**, newer results under **after**. Keep complete exports, not only problems. Use real UTC capture dates and include URL, final URL, HTTP status and errors. Missing or duplicate observations are not passes."
+      },
+      "id": "ab3f1fe2-1e1a-469f-9a88-3ef18d0f1122",
+      "name": "Guide 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        500,
+        -5
+      ]
+    },
+    {
+      "id": "9c06b0d9-7398-4177-8ed0-643c0e22e8ef",
+      "name": "Is the approved redirect map ready?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1350,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "d4729b9c-b1e6-4c60-ba6b-166f1f589f10",
+              "leftValue": "={{ String($json.decision ?? '') }}",
+              "rightValue": "PASS",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "1e210e25-8bb8-4ad1-8e64-6c0b2884483b",
+      "name": "Are any problems confirmed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        440
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "b7ff7b32-8aaf-4abe-8497-4232e8b82908",
+              "leftValue": "={{ String($json.decision ?? '') }}",
+              "rightValue": "FAIL",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "3ef50796-cd6e-46da-9580-c38f10dbae08",
+      "name": "PASS: hand off for owner signoff",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1850,
+        180
+      ],
+      "parameters": {
+        "jsCode": "const item=$input.first();\nif(!item.binary?.report?.data||!item.binary?.repair?.data)throw Error(\"Acceptance CSV missing; do not make a release decision.\");\nif(item.json.decision!==\"PASS\")throw Error(\"Unexpected outcome on acceptance route.\");\nreturn [{json:{...item.json,action:\"Hand off the CSV for owner approval; this workflow does not deploy.\"},binary:item.binary}];"
+      }
+    },
+    {
+      "id": "6fb539b2-0b5f-4623-b083-70bac036d1f5",
+      "name": "FAIL: send confirmed repairs to migration owner",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1850,
+        410
+      ],
+      "parameters": {
+        "jsCode": "const item=$input.first();\nif(!item.binary?.report?.data||!item.binary?.repair?.data)throw Error(\"Acceptance CSV missing; do not make a release decision.\");\nif(item.json.decision!==\"FAIL\")throw Error(\"Unexpected outcome on acceptance route.\");\nreturn [{json:{...item.json,action:\"Block signoff. Assign confirmed repairs from the repair CSV, recollect unknown evidence separately, then rerun the same approved map.\"},binary:item.binary}];"
+      }
+    },
+    {
+      "id": "50d48180-4c96-4767-a285-92989bd95b4e",
+      "name": "HOLD: recollect evidence before signoff",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1850,
+        650
+      ],
+      "parameters": {
+        "jsCode": "const item=$input.first();\nif(!item.binary?.report?.data||!item.binary?.repair?.data)throw Error(\"Acceptance CSV missing; do not make a release decision.\");\n\nreturn [{json:{...item.json,action:\"Do not sign off. Use owner queues to recollect missing or unverified evidence; prioritize critical routes.\"},binary:item.binary}];"
+      }
+    },
+    {
+      "id": "e3cf1c4e-bd66-4296-8e5c-75ff5e39a750",
+      "name": "Gate and counts",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        900,
+        -5
+      ],
+      "parameters": {
+        "width": 455,
+        "height": 218,
+        "color": 7,
+        "content": "## 3 · Read the gate and report\nA 200 on a wrong target still fails. A current 404 or 410 is a confirmed repair; an unobserved critical route blocks signoff. Owner queues separate repairs from evidence collection. Both CSVs travel to the terminal node: full audit and confirmed-only repairs."
+      }
+    },
+    {
+      "id": "1d08e785-abf1-4d9e-9af6-e732bcb84f94",
+      "name": "Pass outcome",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2020,
+        70
+      ],
+      "parameters": {
+        "width": 375,
+        "height": 188,
+        "color": 7,
+        "content": "## PASS · Hand off for signoff\nAll mapped comparisons passed. Open the Binary tab to download the full audit. The repair queue should contain a header only. A person still decides whether to release."
+      }
+    },
+    {
+      "id": "d9dc80cc-9f1b-457a-8ae9-1a9080a6c26c",
+      "name": "Fail outcome",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2020,
+        320
+      ],
+      "parameters": {
+        "width": 375,
+        "height": 197,
+        "color": 7,
+        "content": "## FAIL · Assign confirmed repairs\nDownload the repair CSV and assign verified current issues by owner. Review unknown evidence separately in the full audit. Re-run with the same approved map after fixes."
+      }
+    },
+    {
+      "id": "fa33eff0-7fcc-4a56-bc8d-98e2259b6815",
+      "name": "Hold outcome",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2020,
+        570
+      ],
+      "parameters": {
+        "width": 375,
+        "height": 195,
+        "color": 7,
+        "content": "## HOLD · Recollect evidence\nDo not sign off. Check the full audit and owner queues for missing, duplicate or blocked observations. Recollect critical routes first; unknown rows are not in the repair CSV."
+      }
+    }
+  ],
+  "connections": {
+    "Start manual audit": {
+      "main": [
+        [
+          {
+            "node": "Approved map and two snapshots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved map and two snapshots": {
+      "main": [
+        [
+          {
+            "node": "Validate map and join snapshots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate map and join snapshots": {
+      "main": [
+        [
+          {
+            "node": "Decide launch and explain changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decide launch and explain changes": {
+      "main": [
+        [
+          {
+            "node": "Download acceptance CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download acceptance CSV": {
+      "main": [
+        [
+          {
+            "node": "Is the approved redirect map ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is the approved redirect map ready?": {
+      "main": [
+        [
+          {
+            "node": "PASS: hand off for owner signoff",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Are any problems confirmed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Are any problems confirmed?": {
+      "main": [
+        [
+          {
+            "node": "FAIL: send confirmed repairs to migration owner",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HOLD: recollect evidence before signoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
