@@ -1,0 +1,3 @@
+priority,owner,old_url,expected_url,current_status,current_final_url,current_result,current_reason,change,repair_action
+"critical","Storefront","https://old.example/tea","https://new.example/tea","200","https://new.example/","wrong_target","does_not_match_approved_target","new_issue","Point the old URL to the exact approved destination."
+"standard","Storefront","https://old.example/bags","https://new.example/bags","404","https://new.example/bags","broken","final_http_404","still_open","Restore the missing destination or correct the redirect."
