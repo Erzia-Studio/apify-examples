@@ -10,7 +10,7 @@ An old product URL can return HTTP 200 and still land on the wrong page. Compare
 
 ## Use it for a release
 
-1. Use URLs you own or have permission to test. In [URL Status Checker](https://apify.com/erzia/url-status-checker/examples/check-redirects-after-a-site-migration), use **GET**, keep **Only problems** off, and check pricing and your budget before you start a run.
+1. Use URLs you own or have permission to test. In [URL Status Checker](https://apify.com/erzia/url-status-checker/examples/check-redirects-after-a-site-migration), submit only the source URLs (`old_url`) from your approved map. Use **GET**, keep **Only problems** off, and check pricing and your budget before you start a run. Keep `expected_url` in the approved map in n8n: the workflow compares it with the observed `finalUrl` from each export. For example, check `https://old.example/products/red-shoe` in Apify; keep `https://new.example/products/red-sneaker` as its expected destination in the map.
 2. In **Approved map and two snapshots**, replace the sample with your approved old URLs and expected destinations, then paste the two Dataset JSON exports. Give both snapshots the same map revision and distinct UTC capture times. Keep optional team labels and critical priorities if they help you route repairs.
 3. Follow the terminal branch: **PASS** sends evidence to the release owner for signoff; **FAIL** identifies confirmed repairs; **HOLD** asks for missing evidence. Do not interpret a rate limit, duplicate or missing row as a clean check.
 
