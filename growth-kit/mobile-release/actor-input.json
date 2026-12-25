@@ -1,0 +1,17 @@
+{
+  "urls": [
+    {
+      "url": "https://release.example/start"
+    },
+    {
+      "url": "https://release.example/pay"
+    },
+    {
+      "url": "https://release.example/help"
+    }
+  ],
+  "device": "mobile",
+  "stableCapture": true,
+  "format": "png",
+  "fullPage": false
+}

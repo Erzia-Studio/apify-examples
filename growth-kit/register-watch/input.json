@@ -1,0 +1,65 @@
+{
+  "watch": [
+    {
+      "name": "Fictional Kite Ltd",
+      "owner": "Desk A"
+    },
+    {
+      "name": "Fictional Pond Ltd",
+      "owner": "Desk B"
+    },
+    {
+      "name": "Fictional Leaf Ltd",
+      "owner": "Desk C"
+    }
+  ],
+  "editions": [
+    {
+      "date": "2026-03-01",
+      "complete": true,
+      "rows": [
+        {
+          "name": "Fictional Kite Ltd",
+          "town": "York",
+          "county": "Yorkshire",
+          "route": "Skilled Worker",
+          "rating": "A"
+        },
+        {
+          "name": "Fictional Pond Ltd",
+          "town": "York",
+          "county": "Yorkshire",
+          "route": "Skilled Worker",
+          "rating": "A"
+        },
+        {
+          "name": "Fictional Leaf Ltd",
+          "town": "York",
+          "county": "Yorkshire",
+          "route": "Skilled Worker",
+          "rating": "A"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-08",
+      "complete": true,
+      "rows": [
+        {
+          "name": "Fictional Kite Ltd",
+          "town": "York",
+          "county": "Yorkshire",
+          "route": "Skilled Worker",
+          "rating": "A"
+        },
+        {
+          "name": "Fictional Pond Ltd",
+          "town": "Leeds",
+          "county": "Yorkshire",
+          "route": "Skilled Worker",
+          "rating": "A"
+        }
+      ]
+    }
+  ]
+}

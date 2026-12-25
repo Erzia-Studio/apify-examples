@@ -1,0 +1,23 @@
+{
+  "authorized": true,
+  "approved": {
+    "key": [
+      "lab",
+      "TEST",
+      "A",
+      "r2"
+    ],
+    "currency": "EUR",
+    "amount": 5000
+  },
+  "snapshot": {
+    "key": [
+      "lab",
+      "TEST",
+      "A",
+      "r2"
+    ],
+    "currency": "GBP",
+    "amount": 5000
+  }
+}

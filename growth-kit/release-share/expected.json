@@ -1,0 +1,19 @@
+{
+  "delta_pp": {
+    "android": 15.0,
+    "ios": 0.0
+  },
+  "decision": "advance",
+  "baseline": {
+    "scope": "pair-A US all 7d",
+    "complete": true,
+    "android": [
+      4,
+      20
+    ],
+    "ios": [
+      2,
+      20
+    ]
+  }
+}

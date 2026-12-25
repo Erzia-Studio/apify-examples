@@ -1,0 +1,15 @@
+{
+  "stage": false,
+  "issues": {
+    "lab-a": [
+      "duplicate"
+    ],
+    "lab-b": [
+      "incomplete",
+      "stale"
+    ],
+    "lab-c": [
+      "missing"
+    ]
+  }
+}

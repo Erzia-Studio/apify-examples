@@ -1,0 +1,107 @@
+{
+  "asOf": "2026-03-01T12:03:00Z",
+  "observations": [
+    {
+      "vertical": "catalog18",
+      "channel": "catalog",
+      "key": {
+        "operator": "demo",
+        "region": "US",
+        "plan": "team"
+      },
+      "observed_at": "2026-03-01T12:00:00Z",
+      "evidence_id": "US0",
+      "status": "observed",
+      "values": {
+        "currency": "USD",
+        "regular_price": "12",
+        "billing_period": "month"
+      }
+    },
+    {
+      "vertical": "catalog18",
+      "channel": "partner_catalog",
+      "key": {
+        "operator": "demo",
+        "region": "US",
+        "plan": "team"
+      },
+      "observed_at": "2026-03-01T12:01:00Z",
+      "evidence_id": "US1",
+      "status": "observed",
+      "values": {
+        "currency": "USD",
+        "regular_price": "12",
+        "billing_period": "month"
+      }
+    },
+    {
+      "vertical": "catalog18",
+      "channel": "catalog",
+      "key": {
+        "operator": "demo",
+        "region": "GB",
+        "plan": "team"
+      },
+      "observed_at": "2026-03-01T12:00:00Z",
+      "evidence_id": "GB0",
+      "status": "observed",
+      "values": {
+        "currency": "GBP",
+        "regular_price": "12",
+        "billing_period": "month"
+      }
+    },
+    {
+      "vertical": "catalog18",
+      "channel": "partner_catalog",
+      "key": {
+        "operator": "demo",
+        "region": "GB",
+        "plan": "team"
+      },
+      "observed_at": "2026-03-01T12:01:00Z",
+      "evidence_id": "GB1",
+      "status": "observed",
+      "values": {
+        "currency": "USD",
+        "regular_price": "12",
+        "billing_period": "month"
+      }
+    },
+    {
+      "vertical": "catalog18",
+      "channel": "catalog",
+      "key": {
+        "operator": "demo",
+        "region": "CA",
+        "plan": "team"
+      },
+      "observed_at": "2026-03-01T12:00:00Z",
+      "evidence_id": "CA0",
+      "status": "observed",
+      "values": {
+        "currency": "CAD",
+        "regular_price": "12",
+        "billing_period": "month"
+      }
+    },
+    {
+      "vertical": "catalog18",
+      "channel": "partner_catalog",
+      "key": {
+        "operator": "demo",
+        "region": "CA",
+        "plan": "team"
+      },
+      "observed_at": "2026-03-01T12:01:00Z",
+      "evidence_id": "CA1",
+      "status": "observed",
+      "values": {
+        "currency": "CAD",
+        "regular_price": "14",
+        "billing_period": "year"
+      }
+    }
+  ]
+}

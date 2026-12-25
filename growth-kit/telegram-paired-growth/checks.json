@@ -1,0 +1,36 @@
+[
+  [
+    "pairs",
+    [
+      [
+        null,
+        3
+      ]
+    ],
+    {
+      "mean_gain": null
+    }
+  ],
+  [
+    "pairs",
+    [
+      [
+        1,
+        1
+      ]
+    ],
+    {
+      "mean_gain": 0
+    }
+  ],
+  [
+    "pairs",
+    [],
+    null
+  ],
+  [
+    "pairs.0.1",
+    -4,
+    null
+  ]
+]

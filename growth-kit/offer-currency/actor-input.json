@@ -1,0 +1,66 @@
+{
+  "observations": [
+    {
+      "vertical": "casino",
+      "channel": "website",
+      "key": {
+        "operator": "demo",
+        "region": "TEST",
+        "offer": "welcome"
+      },
+      "observed_at": "2026-01-02T12:00:00Z",
+      "evidence_id": "sample-1",
+      "status": "observed",
+      "values": {
+        "currency": "EUR",
+        "min_deposit": "20.00"
+      }
+    },
+    {
+      "vertical": "casino",
+      "channel": "telegram_channel",
+      "key": {
+        "operator": "demo",
+        "region": "TEST",
+        "offer": "welcome"
+      },
+      "observed_at": "2026-01-02T12:01:00Z",
+      "evidence_id": "sample-2",
+      "status": "observed",
+      "values": {
+        "currency": "EUR",
+        "min_deposit": "30"
+      }
+    },
+    {
+      "vertical": "casino",
+      "channel": "telegram_group",
+      "key": {
+        "operator": "demo",
+        "region": "TEST",
+        "offer": "welcome"
+      },
+      "observed_at": "2026-01-02T12:01:00Z",
+      "evidence_id": "sample-3",
+      "status": "unavailable",
+      "values": {}
+    },
+    {
+      "vertical": "casino",
+      "channel": "mini_app",
+      "key": {
+        "operator": "demo",
+        "region": "TEST",
+        "offer": "welcome"
+      },
+      "observed_at": "2026-01-02T12:02:00Z",
+      "evidence_id": "sample-4",
+      "status": "observed",
+      "values": {
+        "currency": "EUR",
+        "min_deposit": "20"
+      }
+    }
+  ],
+  "asOf": "2026-01-02T12:03:00Z"
+}

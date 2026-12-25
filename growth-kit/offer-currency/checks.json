@@ -1,0 +1,28 @@
+[
+  [
+    "snapshot.currency",
+    "EUR",
+    {
+      "decision": "match"
+    }
+  ],
+  [
+    "snapshot.amount",
+    null,
+    {
+      "decision": "unknown"
+    }
+  ],
+  [
+    "snapshot.key.3",
+    "r1",
+    {
+      "decision": "unknown"
+    }
+  ],
+  [
+    "snapshot.amount",
+    -1,
+    null
+  ]
+]

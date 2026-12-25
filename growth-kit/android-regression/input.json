@@ -1,0 +1,27 @@
+{
+  "authorized": true,
+  "reference": "4.0",
+  "candidate": "4.1",
+  "rows": [
+    [
+      "4.0",
+      "login",
+      2
+    ],
+    [
+      "4.1",
+      "login",
+      1
+    ],
+    [
+      "4.1",
+      "login",
+      2
+    ],
+    [
+      "4.0",
+      "sync",
+      4
+    ]
+  ]
+}

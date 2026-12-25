@@ -1,0 +1,4 @@
+operator,country,plan,issue,approved,storefront,source_row
+demo,GB,team,currency,GBP,USD,GB1
+demo,CA,team,period,month,year,CA1
+demo,CA,team,price,12,14,CA1
