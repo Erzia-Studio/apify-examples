@@ -1,0 +1,13 @@
+{
+  "case": "refresh",
+  "status": "REVIEW",
+  "role": "Catalog operations",
+  "checked": 2,
+  "queue": [
+    {
+      "refresh": "partner_catalog",
+      "evidence": "basic1",
+      "ageSeconds": 1920.0
+    }
+  ]
+}

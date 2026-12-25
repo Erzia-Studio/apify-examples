@@ -1,0 +1,22 @@
+{
+  "case": "archive",
+  "complete": true,
+  "url": "https://owned.example/terms",
+  "rows": [
+    {
+      "url": "https://owned.example/terms",
+      "finalUrl": "https://owned.example/terms",
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "device": "desktop",
+      "format": "png",
+      "file": "desktop.png",
+      "sizeBytes": 4,
+      "stabilization": "full",
+      "capturedAt": "2026-03-01T10:00:00Z",
+      "sha256": "770e607624d689265ca6c44884d0807d9b054d23c473c106c72be9de08b7376c"
+    }
+  ],
+  "savedBase64": "YmFkIQ=="
+}

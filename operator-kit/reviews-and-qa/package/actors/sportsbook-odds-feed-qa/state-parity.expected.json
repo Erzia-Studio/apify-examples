@@ -1,0 +1,14 @@
+{
+  "case": "state-parity",
+  "role": "Feed QA",
+  "checked": 2,
+  "status": "review",
+  "queue": [
+    {
+      "id": "item-a",
+      "action": "inspect state propagation",
+      "source": "paused",
+      "replica": "open"
+    }
+  ]
+}

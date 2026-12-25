@@ -1,0 +1,9 @@
+{
+  "urls": [
+    {
+      "url": "https://owned.example/terms"
+    }
+  ],
+  "method": "GET",
+  "onlyProblems": false
+}

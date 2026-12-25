@@ -1,0 +1,35 @@
+{
+  "case": "latency",
+  "complete": true,
+  "url": "https://owned.example/terms",
+  "limitMs": 800,
+  "rows": [
+    {
+      "url": "https://owned.example/terms",
+      "finalUrl": "https://owned.example/terms",
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "responseTimeMs": 500,
+      "sampleAt": "2026-03-01T10:00:00Z"
+    },
+    {
+      "url": "https://owned.example/terms",
+      "finalUrl": "https://owned.example/terms",
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "responseTimeMs": 910,
+      "sampleAt": "2026-03-01T10:01:00Z"
+    },
+    {
+      "url": "https://owned.example/terms",
+      "finalUrl": "https://owned.example/terms",
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "responseTimeMs": 950,
+      "sampleAt": "2026-03-01T10:02:00Z"
+    }
+  ]
+}

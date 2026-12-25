@@ -1,0 +1,18 @@
+{
+  "case": "industry",
+  "status": "REVIEW",
+  "role": "Data stewardship",
+  "checked": 1,
+  "queue": [
+    {
+      "review": "00000000",
+      "sicCodes": [
+        "62012"
+      ],
+      "requested": "63110",
+      "basis": "unique_normalized_name_and_town",
+      "register": "2026-03-01",
+      "reference": "2026-02-28"
+    }
+  ]
+}

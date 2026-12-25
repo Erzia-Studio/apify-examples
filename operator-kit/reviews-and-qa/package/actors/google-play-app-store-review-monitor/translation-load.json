@@ -1,0 +1,18 @@
+{
+  "authorized": true,
+  "complete": true,
+  "rows": [
+    {
+      "id": "item-a",
+      "android": 6,
+      "ios": 5,
+      "capacity": 8
+    },
+    {
+      "id": "item-b",
+      "android": 2,
+      "ios": 1,
+      "capacity": 5
+    }
+  ]
+}

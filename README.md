@@ -18,6 +18,8 @@ Choose a task below. Open the guide and inspect its synthetic example first; you
 
 [Ten QA recipes with offline demos](growth-kit/README.md): release reviews, mobile screenshots, employer rechecks, and storefront and feed validation. Every recipe includes a synthetic input and expected result.
 
+[Operator kit: 20 offline scenarios for all 10 Actors](operator-kit/README.md). Includes local Python tools, Agent Skills, inputs, and expected reports.
+
 Before trying a live run, check pricing and your account limits. Keep the first input small. Nothing in this repository runs an Actor automatically.
 
 [Integration notes](integrations/README.md). Prepared by Erzia Studio with AI assistance.

@@ -1,0 +1,13 @@
+{
+  "case": "translation-load",
+  "role": "Localization",
+  "checked": 2,
+  "status": "review",
+  "queue": [
+    {
+      "id": "item-a",
+      "action": "reserve translation slots",
+      "slots": 3
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "case": "downloads",
+  "status": "REVIEW",
+  "role": "Content operations",
+  "checked": 1,
+  "queue": [
+    {
+      "replace": "https://owned.example/guide.pdf",
+      "served": "text/html",
+      "expected": "application/pdf"
+    }
+  ]
+}

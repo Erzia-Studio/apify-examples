@@ -1,0 +1,75 @@
+{
+  "case": "ladder",
+  "complete": true,
+  "asOf": "2026-03-01T10:02:00Z",
+  "rows": [
+    {
+      "vertical": "catalog18",
+      "channel": "catalog",
+      "key": {
+        "operator": "demo",
+        "region": "GB",
+        "plan": "basic"
+      },
+      "status": "observed",
+      "evidence_id": "basic0",
+      "observed_at": "2026-03-01T10:00:00Z",
+      "values": {
+        "currency": "GBP",
+        "billing_period": "month",
+        "regular_price": "12"
+      }
+    },
+    {
+      "vertical": "catalog18",
+      "channel": "catalog",
+      "key": {
+        "operator": "demo",
+        "region": "GB",
+        "plan": "plus"
+      },
+      "status": "observed",
+      "evidence_id": "plus0",
+      "observed_at": "2026-03-01T10:00:00Z",
+      "values": {
+        "currency": "GBP",
+        "billing_period": "month",
+        "regular_price": "19"
+      }
+    },
+    {
+      "vertical": "catalog18",
+      "channel": "partner_catalog",
+      "key": {
+        "operator": "demo",
+        "region": "GB",
+        "plan": "basic"
+      },
+      "status": "observed",
+      "evidence_id": "basic1",
+      "observed_at": "2026-03-01T10:00:00Z",
+      "values": {
+        "currency": "GBP",
+        "billing_period": "month",
+        "regular_price": "12"
+      }
+    },
+    {
+      "vertical": "catalog18",
+      "channel": "partner_catalog",
+      "key": {
+        "operator": "demo",
+        "region": "GB",
+        "plan": "plus"
+      },
+      "status": "observed",
+      "evidence_id": "plus1",
+      "observed_at": "2026-03-01T10:00:00Z",
+      "values": {
+        "currency": "GBP",
+        "billing_period": "month",
+        "regular_price": "10"
+      }
+    }
+  ]
+}

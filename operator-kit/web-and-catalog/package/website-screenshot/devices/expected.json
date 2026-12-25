@@ -1,0 +1,15 @@
+{
+  "case": "devices",
+  "status": "REVIEW",
+  "role": "Design operations",
+  "checked": 2,
+  "queue": [
+    {
+      "recapture_pair": "https://owned.example/terms",
+      "files": [
+        "desktop.png",
+        "mobile.png"
+      ]
+    }
+  ]
+}

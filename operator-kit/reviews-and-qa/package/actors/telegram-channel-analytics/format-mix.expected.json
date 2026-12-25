@@ -1,0 +1,13 @@
+{
+  "case": "format-mix",
+  "role": "Editorial planner",
+  "checked": 2,
+  "status": "review",
+  "queue": [
+    {
+      "id": "item-a",
+      "action": "plan more posts",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "urls": [
+    {
+      "url": "https://owned.example/guide.pdf"
+    }
+  ],
+  "method": "GET",
+  "onlyProblems": false
+}
