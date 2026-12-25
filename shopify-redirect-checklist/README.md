@@ -4,9 +4,15 @@ Export your Shopify redirects, then create two columns: `old_url` and `expected_
 
 Example: `/old-coffee → /products/coffee` (200): expected target. `/old-tea → /` (200): wrong target if you expected `/products/tea`. `/old-mugs → timeout`: unverified. A 200 tells you how the endpoint responded, not whether the destination was correct. The expected-vs-actual comparison is a separate step, not a feature of the actor.
 
+## Try the audit without an account
+
+Download the [offline demo ZIP](quick-demo/shopify-redirect-qa-demo.zip), unzip it, and open `index.html`. Reveal the five-link audit: one URL returns 200 at the wrong destination, one is correct, one is broken, and two are unverified. The demo uses synthetic data and makes no requests. See the [sample audit CSV](quick-demo/sample-audit.csv) for the findings.
+
 ## Open the ready-to-copy Apify example
 
 [Check redirects after a site migration](https://apify.com/erzia/url-status-checker/examples/check-redirects-after-a-site-migration) opens the published Apify Example Task, not a blank Actor form. It has `GET` and **Only problems** off, so passing HTTP responses are included. Copy it, replace the demo URLs with pages you are authorized to check, and review pricing and your spending limit before pressing Start. Opening the example does not run your audit.
+
+**Start with 20 URLs.** Keep your approved target map offline and use the same 20 authorized old URLs for the first scan and the recheck after fixes. At the [listed event rate](https://apify.com/erzia/url-status-checker/pricing) of $0.50 per 1,000 checks, 20 billed checks would cost $0.01 per pass, or $0.02 for both passes. This is an illustration for billed checks, not a quote or invoice. Check the current rate and your run spending limit before starting. Export the full Dataset JSON for each pass and read the comparison report's `decision`: a successful CLI exit only means the report was generated. A 200 at the wrong URL is a real failure; 429, timeouts, duplicate or missing observations are unverified, not passes.
 
 For the wrong-destination check, keep your approved map alongside the export. The ready-to-copy task returns the observed URL; the checklist or local comparison tool decides whether that destination is correct. Keep separate snapshots for the first release check and the recheck after fixes, rather than repeatedly running the entire map.
 
