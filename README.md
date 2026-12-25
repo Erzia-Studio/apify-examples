@@ -16,7 +16,7 @@ Choose a task below. Open the guide and inspect its synthetic example first; you
 
 **Using n8n?** [Check Shopify migration readiness from two redirect exports](shopify-redirect-checklist/n8n-acceptance/README.md). Import the workflow and preview the audit and repair CSVs without running an Actor.
 
-[Nine runnable offline QA recipes](growth-kit/README.md): release reviews, mobile screenshots, employer rechecks, and storefront and feed validation. Every recipe includes a synthetic input and expected result.
+[Ten QA recipes with offline demos](growth-kit/README.md): release reviews, mobile screenshots, employer rechecks, and storefront and feed validation. Every recipe includes a synthetic input and expected result.
 
 Before trying a live run, check pricing and your account limits. Keep the first input small. Nothing in this repository runs an Actor automatically.
 

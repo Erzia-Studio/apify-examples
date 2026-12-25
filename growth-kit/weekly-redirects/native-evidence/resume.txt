@@ -1,0 +1,5 @@
+3 webhook success 12 {"outcome":"NEW_ISSUES","issues":[{"label":"route-alpha","kind":"broken"}],"recoveries":[],"updated":true} week12 {'route-alpha': 'broken', 'route-beta': 'match'}
+4 webhook success 12 {"outcome":"HOLD","reason":"stale_or_replayed_run","updated":false} week12 {'route-alpha': 'broken', 'route-beta': 'match'}
+5 webhook success 19 {"outcome":"QUIET","issues":[],"recoveries":[],"updated":true} week19 {'route-alpha': 'broken', 'route-beta': 'match'}
+6 webhook success 26 {"outcome":"HOLD","reason":"run_or_coverage_unverified","updated":false} week19 {'route-alpha': 'broken', 'route-beta': 'match'}
+7 webhook success 26 {"outcome":"RECOVERED","issues":[],"recoveries":["route-alpha"],"updated":true} week26 {'route-alpha': 'match', 'route-beta': 'match'}

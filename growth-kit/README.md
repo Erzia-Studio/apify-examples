@@ -1,9 +1,10 @@
-# Nine offline QA recipes for app releases, websites, and data feeds
+# Ten QA recipes for app releases, websites, and data feeds
 
-Pick a job below. Run the guide's Python command on synthetic fixtures and compare the reported result with the expected file. No Apify token, network call, paid run, or external package is required. The related Actor links are optional; some local fixture formats are not Actor inputs.
+Pick a job below. Run the guide’s Python command or the n8n fixture demo on synthetic data and compare the reported result with the expected file. No Apify token, network call, paid run, or external package is required. The related Actor links are optional; some local fixture formats are not Actor inputs.
 
 | Job | What the example returns |
 | --- | --- |
+| [Catch weekly redirect regressions](weekly-redirects/) | Inactive n8n template with a zero-network demo and simulated Slack rejection |
 | [Prioritize app complaints after release](release-share/) | Low-star share by platform and a baseline to keep or replace |
 | [Find recurring Android problems by build](android-regression/) | Tagged symptoms worth reproducing |
 | [Find unanswered iOS complaints by version](ios-reply-queue/) | Reply queue by build |
