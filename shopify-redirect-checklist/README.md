@@ -16,7 +16,7 @@ Download the [offline demo ZIP](quick-demo/shopify-redirect-qa-demo.zip), unzip 
 
 For the wrong-destination check, keep your approved map alongside the export. The ready-to-copy task returns the observed URL; the checklist or local comparison tool decides whether that destination is correct. Keep separate snapshots for the first release check and the recheck after fixes, rather than repeatedly running the entire map.
 
-Compare two checker exports without making any requests: [download the local comparison tool and sample files](compare-runs/README.md).
+Check one checker export against your approved map without making any requests, or compare two exports to see what changed: [download the local comparison tool and sample files](compare-runs/README.md).
 
 ## Turn the comparison into a handoff sheet
 

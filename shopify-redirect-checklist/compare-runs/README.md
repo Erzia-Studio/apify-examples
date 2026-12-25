@@ -1,8 +1,18 @@
-# Compare two Shopify redirect exports locally
+# Check one or two Shopify redirect exports locally
 
-Use the same approved redirect map and the same checker settings before and after a migration. The [URL Status Checker example in Apify Store](https://apify.com/erzia/url-status-checker/examples/check-redirects-after-a-site-migration) reports the final URLs. This local tool compares them with the approved targets and returns a release decision. It never calls Apify or a website and needs no credentials.
+Use one Dataset JSON export to check a migration against the approved map. Use two exports when you also need to see what changed; keep the map and checker settings the same for both. The [URL Status Checker example in Apify Store](https://apify.com/erzia/url-status-checker/examples/check-redirects-after-a-site-migration) reports the final URLs. This local tool compares them with the approved targets and returns a release decision. It never calls Apify or a website and needs no credentials.
 
-## Run the sample
+## Check one export
+
+Requires Node.js 18 or newer. From this directory:
+
+```sh
+node compare.cjs map.json after.json > current-check.json
+```
+
+The synthetic example returns `FAIL`: two correct targets, one wrong target at HTTP 200, one confirmed broken link and one unverified response (HTTP 429). For your own check, replace `map.json` and `after.json` with your approved map and one complete Dataset JSON export; keep **Only problems** off. The `verdict` and `reason` fields explain each row. Missing or duplicate matches and malformed responses stay unverified; out-of-map rows are counted in `excluded`. A confirmed issue yields `FAIL`; without a confirmed issue, incomplete or out-of-scope data yields `INCONCLUSIVE`. A one-export report describes only that run.
+
+## Compare two exports
 
 Requires Node.js 18 or newer. From this directory:
 
@@ -22,3 +32,5 @@ The synthetic example returns `FAIL`: one unchanged URL, two new issues (wrong d
 The command exits 0 for all valid reports, including `FAIL` and `INCONCLUSIVE`. For CI, read the JSON decision explicitly. An unreadable or malformed input exits 2. Do not commit customer exports or URLs with tokens.
 
 The three JSON files are synthetic. Prepared by Erzia Studio with AI assistance.
+
+For local verification of both modes, run `node --test compare.test.cjs`. The tests use synthetic exports and make no network calls.
