@@ -1,0 +1,16 @@
+{
+  "authorized": true,
+  "complete": true,
+  "rows": [
+    {
+      "id": "item-a",
+      "previous": 41,
+      "current": 45
+    },
+    {
+      "id": "item-b",
+      "previous": 17,
+      "current": 18
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "case": "latency",
+  "status": "REVIEW",
+  "role": "Performance engineering",
+  "checked": 3,
+  "queue": [
+    {
+      "profile": "https://owned.example/terms",
+      "medianMs": 910,
+      "limitMs": 800
+    }
+  ]
+}

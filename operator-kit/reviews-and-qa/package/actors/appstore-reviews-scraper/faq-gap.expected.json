@@ -1,0 +1,13 @@
+{
+  "case": "faq-gap",
+  "role": "Documentation",
+  "checked": 2,
+  "status": "review",
+  "queue": [
+    {
+      "id": "item-a",
+      "action": "draft help entry",
+      "mentions": 8
+    }
+  ]
+}

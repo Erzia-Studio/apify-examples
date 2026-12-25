@@ -1,0 +1,13 @@
+{
+  "case": "expiry-check",
+  "role": "Content operations",
+  "checked": 2,
+  "status": "review",
+  "queue": [
+    {
+      "id": "item-a",
+      "action": "review removal",
+      "hoursOver": 2
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "urls": [
+    {
+      "url": "https://owned.example/terms"
+    }
+  ],
+  "device": "mobile",
+  "format": "png",
+  "stableCapture": true
+}

@@ -1,0 +1,81 @@
+{
+  "observations": [
+    {
+      "vertical": "sportsbook",
+      "channel": "feed",
+      "key": {
+        "operator": "demo",
+        "region": "TEST",
+        "event": "E1",
+        "market": "total",
+        "selection": "over",
+        "line": "2.5",
+        "odds_format": "decimal"
+      },
+      "observed_at": "2026-01-02T12:00:00Z",
+      "evidence_id": "sample-5",
+      "status": "observed",
+      "values": {
+        "price": "1.90"
+      }
+    },
+    {
+      "vertical": "sportsbook",
+      "channel": "website",
+      "key": {
+        "operator": "demo",
+        "region": "TEST",
+        "event": "E1",
+        "market": "total",
+        "selection": "over",
+        "line": "2.5",
+        "odds_format": "decimal"
+      },
+      "observed_at": "2026-01-02T12:01:00Z",
+      "evidence_id": "sample-6",
+      "status": "observed",
+      "values": {
+        "price": "1.9"
+      }
+    },
+    {
+      "vertical": "sportsbook",
+      "channel": "telegram_channel",
+      "key": {
+        "operator": "demo",
+        "region": "TEST",
+        "event": "E1",
+        "market": "total",
+        "selection": "over",
+        "line": "2.5",
+        "odds_format": "decimal"
+      },
+      "observed_at": "2026-01-02T11:45:00Z",
+      "evidence_id": "sample-7",
+      "status": "observed",
+      "values": {
+        "price": "2.30"
+      }
+    },
+    {
+      "vertical": "sportsbook",
+      "channel": "mini_app",
+      "key": {
+        "operator": "demo",
+        "region": "TEST",
+        "event": "E1",
+        "market": "total",
+        "selection": "over",
+        "line": "2.5",
+        "odds_format": "decimal"
+      },
+      "observed_at": "2026-01-02T12:02:00Z",
+      "evidence_id": "sample-8",
+      "status": "observed",
+      "values": {
+        "price": "1.9"
+      }
+    }
+  ],
+  "asOf": "2026-01-02T12:03:00Z"
+}

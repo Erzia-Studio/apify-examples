@@ -1,0 +1,18 @@
+{
+  "case": "routes",
+  "status": "REVIEW",
+  "role": "Research desk",
+  "checked": 1,
+  "queue": [
+    {
+      "review": "00000000",
+      "routes": [
+        "Skilled Worker"
+      ],
+      "requested": "Scale-up",
+      "basis": "unique_normalized_name_and_town",
+      "register": "2026-03-01",
+      "reference": "2026-02-28"
+    }
+  ]
+}

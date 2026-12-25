@@ -1,0 +1,33 @@
+{
+  "case": "devices",
+  "complete": true,
+  "url": "https://owned.example/terms",
+  "rows": [
+    {
+      "url": "https://owned.example/terms",
+      "finalUrl": "https://owned.example/terms",
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "device": "desktop",
+      "format": "png",
+      "file": "desktop.png",
+      "sizeBytes": 4,
+      "stabilization": "full",
+      "capturedAt": "2026-03-01T10:00:00Z"
+    },
+    {
+      "url": "https://owned.example/terms",
+      "finalUrl": "https://owned.example/terms",
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "device": "mobile",
+      "format": "png",
+      "file": "mobile.png",
+      "sizeBytes": 4,
+      "stabilization": "full",
+      "capturedAt": "2026-03-01T10:15:00Z"
+    }
+  ]
+}

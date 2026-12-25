@@ -1,0 +1,12 @@
+{
+  "case": "archive",
+  "status": "REVIEW",
+  "role": "Archive operations",
+  "checked": 1,
+  "queue": [
+    {
+      "retrieve_again": "desktop.png",
+      "source": "https://owned.example/terms"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "case": "revision-proof",
+  "role": "Release QA",
+  "checked": 2,
+  "status": "review",
+  "queue": [
+    {
+      "id": "item-a",
+      "action": "verify revision",
+      "expected": "r3",
+      "found": "r2"
+    }
+  ]
+}

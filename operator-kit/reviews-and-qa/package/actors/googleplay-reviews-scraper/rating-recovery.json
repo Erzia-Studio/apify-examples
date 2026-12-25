@@ -1,0 +1,16 @@
+{
+  "authorized": true,
+  "complete": true,
+  "rows": [
+    {
+      "id": "item-a",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "id": "item-b",
+      "before": 2,
+      "after": 5
+    }
+  ]
+}

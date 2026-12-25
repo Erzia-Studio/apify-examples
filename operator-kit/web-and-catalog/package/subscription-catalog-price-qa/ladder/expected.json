@@ -1,0 +1,12 @@
+{
+  "case": "ladder",
+  "status": "REVIEW",
+  "role": "Merchandising",
+  "checked": 4,
+  "queue": [
+    {
+      "review": "partner_catalog",
+      "plusMinusBasicGBP": "-2"
+    }
+  ]
+}

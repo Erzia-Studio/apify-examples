@@ -1,0 +1,13 @@
+{
+  "case": "shared-issue",
+  "role": "Engineering",
+  "checked": 2,
+  "status": "review",
+  "queue": [
+    {
+      "id": "item-a",
+      "action": "joint investigation",
+      "reports": 7
+    }
+  ]
+}

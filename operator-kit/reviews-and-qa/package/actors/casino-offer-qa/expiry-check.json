@@ -1,0 +1,18 @@
+{
+  "authorized": true,
+  "complete": true,
+  "rows": [
+    {
+      "id": "item-a",
+      "expiryHour": 12,
+      "captureHour": 14,
+      "display": "visible"
+    },
+    {
+      "id": "item-b",
+      "expiryHour": 15,
+      "captureHour": 12,
+      "display": "visible"
+    }
+  ]
+}

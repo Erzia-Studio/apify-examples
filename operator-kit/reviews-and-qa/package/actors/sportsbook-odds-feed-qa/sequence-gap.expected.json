@@ -1,0 +1,14 @@
+{
+  "case": "sequence-gap",
+  "role": "Data engineering",
+  "checked": 2,
+  "status": "review",
+  "queue": [
+    {
+      "id": "item-a",
+      "action": "inspect sequence",
+      "from": 42,
+      "through": 44
+    }
+  ]
+}

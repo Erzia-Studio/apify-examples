@@ -1,0 +1,24 @@
+{
+  "case": "industry",
+  "complete": true,
+  "numbers": [
+    "00000000"
+  ],
+  "nextCursor": null,
+  "edition": "2026-03-01",
+  "required": "63110",
+  "rows": [
+    {
+      "companyNumber": "00000000",
+      "registerDate": "2026-03-01",
+      "companiesHouseDate": "2026-02-28",
+      "matchBasis": "unique_normalized_name_and_town",
+      "routes": [
+        "Skilled Worker"
+      ],
+      "sicCodes": [
+        "62012"
+      ]
+    }
+  ]
+}

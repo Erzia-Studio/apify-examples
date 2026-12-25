@@ -1,0 +1,16 @@
+{
+  "authorized": true,
+  "complete": true,
+  "rows": [
+    {
+      "id": "item-a",
+      "source": "paused",
+      "replica": "open"
+    },
+    {
+      "id": "item-b",
+      "source": "open",
+      "replica": "open"
+    }
+  ]
+}

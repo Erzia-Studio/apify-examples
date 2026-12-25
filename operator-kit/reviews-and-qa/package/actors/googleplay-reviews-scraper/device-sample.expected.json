@@ -1,0 +1,13 @@
+{
+  "case": "device-sample",
+  "role": "Device lab",
+  "checked": 2,
+  "status": "review",
+  "queue": [
+    {
+      "id": "item-a",
+      "action": "schedule additional tests",
+      "count": 5
+    }
+  ]
+}
