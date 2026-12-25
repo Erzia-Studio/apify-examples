@@ -1,6 +1,29 @@
 # iOS product feedback
 
-Run after `python3 install.py "Installed tools"` from the extracted six-v2 root. Read stdout as a draft handoff. No action is sent.
+Run after `python3 install.py "Installed tools"` from `operator-kit/reviews-and-qa`. Read stdout as a draft handoff. No action is sent.
+
+## Prepare an authorized batch
+
+Use only an already authorized, buyer-supplied iOS review file. The **reviews Dataset JSON** view documents `appId`, `country`, `reviewId`, `date`, `title`, `text` and `version`. If the buyer uses different headers, map equivalent fields privately. Select one storefront and interval, reconcile expected pages and errors and deduplicate by app and review ID. Have authorized staff read permitted original content privately. Omit source identifiers, authors and text from the CLI.
+
+- **faq-gap** — Staff assign a topic per question. Count distinct reviews per topic as `mentions`. Check the current localized help index for `article`. Five reset questions and a verified absence yield the first row. An inaccessible index is unknown.
+- **tag-audit** — Join two independent human coding sheets on the same review. Replace the key with an anonymous ID. Map the two explicit judgments to `first` and `second`. An access versus billing disagreement needs adjudication. Missing judgments cannot default to `other`. Neither case is automatic from Apple fields.
+
+Copy the matching fixture outside the installation. Replace its `rows` with your local records and point the corresponding command below at that copy using `--input`. Each synthetic line below belongs in a separate file, in case order.
+
+**faq-gap**
+
+```json
+{"authorized": true, "complete": true, "rows": [{"id": "reset", "mentions": 5, "article": "missing"}]}
+```
+
+**tag-audit**
+
+```json
+{"authorized": true, "complete": true, "rows": [{"id": "pair-2", "first": "access", "second": "billing"}]}
+```
+
+**HOLD** if permission is uncertain. Do not process the source. For permitted but partial data set `"complete": false` (exit 2, `incomplete`). Never fill unknown counts with zero. The CLI checks local fields only and cannot verify source coverage.
 
 ## Record rules
 

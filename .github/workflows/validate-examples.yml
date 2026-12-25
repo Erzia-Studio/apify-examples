@@ -17,3 +17,9 @@ jobs:
           persist-credentials: false
       - name: Validate committed fixtures (no Apify calls)
         run: python3 -m unittest discover -s tests -v
+      - name: Verify web and catalog kit (offline install and scenarios)
+        working-directory: operator-kit/web-and-catalog
+        run: python3 test.py
+      - name: Verify reviews and QA kit (offline install and scenarios)
+        working-directory: operator-kit/reviews-and-qa
+        run: python3 verify.py

@@ -1,6 +1,29 @@
 # Operator test feed reconciliation
 
-Run after `python3 install.py "Installed tools"` from the extracted six-v2 root. Read stdout as a draft handoff. No action is sent.
+Run after `python3 install.py "Installed tools"` from `operator-kit/reviews-and-qa`. Read stdout as a draft handoff. No action is sent.
+
+## Prepare an authorized batch
+
+Use **authorized operator test snapshots and delivery logs**. The Actor's rows Dataset JSON exposes `vertical`, `key`, `as_of`, `baseline`, `coverage` and `comparisons`. The [input example](actor-input.json) identifies `operator`, `region`, `event`, `market`, `selection`, `line` and `odds_format` within `key`. Neither decision can be reconstructed from the example prices. HOLD unavailable channels, ambiguous matches or missing log boundaries.
+
+- **state-parity** — Join the full key at one synchronized capture instant. Map explicit source and replica lifecycle flags using the operator's state dictionary. A suspended source and active replica yield `paused` and `open`. Observation `status` is evidence availability. Never use it as lifecycle state. HOLD undocumented or closed states.
+- **sequence-gap** — Read adjacent received sequence numbers from an ordered, unfiltered log in one stream and session. Enter one pair per stream per batch. A jump from 20 to 23 flags 21–22 for inspection. Verify unit increments are expected. HOLD resets, wraparound and filtered logs. Neither `observed_at` nor `evidence_id` is a sequence number.
+
+Copy the matching fixture outside the installation. Replace its `rows` with your local records and point the corresponding command below at that copy using `--input`. Each synthetic line below belongs in a separate file, in case order.
+
+**state-parity**
+
+```json
+{"authorized": true, "complete": true, "rows": [{"id": "market-a", "source": "paused", "replica": "open"}]}
+```
+
+**sequence-gap**
+
+```json
+{"authorized": true, "complete": true, "rows": [{"id": "stream-a", "previous": 20, "current": 23}]}
+```
+
+**HOLD** if permission is uncertain. Do not process the source. For permitted but partial data set `"complete": false` (exit 2, `incomplete`). Never fill unknown counts with zero. The CLI checks local fields only and cannot verify source coverage.
 
 ## Record rules
 

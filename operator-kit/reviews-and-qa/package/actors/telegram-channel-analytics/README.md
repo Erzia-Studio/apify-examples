@@ -1,6 +1,29 @@
 # Telegram planning
 
-Run after `python3 install.py "Installed tools"` from the extracted six-v2 root. Read stdout as a draft handoff. No action is sent.
+Run after `python3 install.py "Installed tools"` from `operator-kit/reviews-and-qa`. Read stdout as a draft handoff. No action is sent.
+
+## Prepare an authorized batch
+
+Use only buyer-authorized, anonymous **aggregate counts**. The Actor's posts Dataset JSON view lists `postId`, `date`, `views` and `isAd`. The analytics view lists `postsAnalyzed`, `avgViews` and `error`. These fields describe possible buyer-side evidence only. Keep the preview synthetic and exclude channel names, post IDs and content. Reconcile full windows against the owner's publishing register, including posts outside any capped or ad-only sample.
+
+- **format-mix** — The owner counts unique published posts by manually assigned editorial format into `published` and supplies `planned` from the same cycle's calendar. Two explainers against five planned leave three. Ad status does not establish format.
+- **counter-coverage** — The owner supplies `posts` from a complete interval register and `measured` from matched posts with a valid numeric view count at one cutoff. A recorded zero counts as measured. Eight measured out of ten with two confirmed missing counters yields the second row. HOLD unknown denominators or incomplete delivery. Averages cannot recover this count.
+
+Copy the matching fixture outside the installation. Replace its `rows` with your local records and point the corresponding command below at that copy using `--input`. Each synthetic line below belongs in a separate file, in case order.
+
+**format-mix**
+
+```json
+{"authorized": true, "complete": true, "rows": [{"id": "explainer", "published": 2, "planned": 5}]}
+```
+
+**counter-coverage**
+
+```json
+{"authorized": true, "complete": true, "rows": [{"id": "week-1", "posts": 10, "measured": 8}]}
+```
+
+**HOLD** if permission is uncertain. Do not process the source. For permitted but partial data set `"complete": false` (exit 2, `incomplete`). Never fill unknown counts with zero. The CLI checks local fields only and cannot verify source coverage.
 
 ## Record rules
 

@@ -15,6 +15,10 @@ Run two synthetic examples per Actor. Each guide links to the matching Agent Ski
 | [Casino Offer QA](reviews-and-qa/package/actors/casino-offer-qa/) | Flag expired offer terms and mismatched revisions in authorized snapshots |
 | [Sportsbook Odds Feed QA](reviews-and-qa/package/actors/sportsbook-odds-feed-qa/) | Audit status parity and gaps in a synthetic test feed |
 
+## Use your own data
+
+Open the guide for your Actor above and look for the section on adapting an export or preparing an authorized batch. It explains which fields come from the source, which need a separate baseline or manual label, and when to stop on incomplete data. None of these CLIs treats a raw Dataset JSON file as ready-to-run input.
+
 ## Quickstart
 
 Use Python 3.10 or later. From the repository root:
@@ -27,4 +31,4 @@ python3 "My tools/url-status-checker.py" --case latency --input "My tools/url-st
 
 For the other six Actors, start in [reviews-and-qa](reviews-and-qa/) and follow its separate installer and commands. Always install to a new directory. Both installers use the standard library; neither downloads anything.
 
-Agent Skills are Markdown packages with structurally verified metadata, not verified integrations with a particular AI client. Where an Actor-input example is included, it is separate from the local fixture and has not been run against the live service. Use only data you are allowed to process. See [the QA recipes](../growth-kit/) for the earlier examples and n8n workflow.
+Skills work with the installed local kit: keep the skill, case files and Python CLI together in the layout produced by the installer. Copying only a SKILL.md directory is not a complete installation. Metadata was structurally verified; external AI-client installation was not tested. Where an Actor-input example is included, it is separate from the local fixture and has not been run against the live service. Use only data you are allowed to process. See [the QA recipes](../growth-kit/) for the earlier examples and n8n workflow.
