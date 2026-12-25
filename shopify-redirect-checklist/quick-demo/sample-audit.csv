@@ -1,0 +1,6 @@
+old_url,expected_url,current_final_url,current,current_reason
+"https://shop.example/old-tea","https://shop.example/products/tea","https://shop.example/","wrong_target","http_200"
+"https://shop.example/old-coffee","https://shop.example/products/coffee","https://shop.example/products/coffee","pass","http_200"
+"https://shop.example/old-cups","https://shop.example/products/cups","https://shop.example/products/cups","broken","http_404"
+"https://shop.example/old-bags","https://shop.example/products/bags","https://shop.example/products/bags","unverified","http_429"
+"https://shop.example/old-pans","https://shop.example/products/pans","","unverified","missing_row"
