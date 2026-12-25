@@ -1,6 +1,29 @@
 # Offer lifecycle review
 
-Run after `python3 install.py "Installed tools"` from the extracted six-v2 root. Read stdout as a draft handoff. No action is sent.
+Run after `python3 install.py "Installed tools"` from `operator-kit/reviews-and-qa`. Read stdout as a draft handoff. No action is sent.
+
+## Prepare an authorized batch
+
+Use buyer-authorized **offer snapshots and the approval register**. The Actor's rows Dataset JSON exposes `vertical`, `key`, `as_of`, `baseline`, `coverage` and `comparisons`. The [input example](actor-input.json) uses `key.operator`, `key.region`, `key.offer`, `channel`, `observed_at` and `status` inside each observation. Match those dimensions to one approved placement and cutoff. The report time `as_of` cannot replace capture time. HOLD unavailable evidence, unverified coverage or conflicting revisions.
+
+- **expiry-check** — Take the exclusive expiry from approved terms and actual capture from the snapshot log. Convert both to exact whole hours from one UTC origin. HOLD fractional offsets without rounding. Enter `display` from explicit placement evidence. A visible placement captured at 14:00 after a noon expiry on the same UTC day is two hours overdue. An unavailable channel cannot establish hidden status.
+- **revision-proof** — Enter `approved` from the release register and `recorded` from the snapshot's explicit revision marker. An observed r2 against approved r4 requires review. Preserve distinct tokens through a private one-to-one mapping. Neither the revision nor visibility follows from a deposit amount or evidence ID.
+
+Copy the matching fixture outside the installation. Replace its `rows` with your local records and point the corresponding command below at that copy using `--input`. Each synthetic line below belongs in a separate file, in case order.
+
+**expiry-check**
+
+```json
+{"authorized": true, "complete": true, "rows": [{"id": "slot-a", "expiryHour": 12, "captureHour": 14, "display": "visible"}]}
+```
+
+**revision-proof**
+
+```json
+{"authorized": true, "complete": true, "rows": [{"id": "slot-b", "approved": "r4", "recorded": "r2"}]}
+```
+
+**HOLD** if permission is uncertain. Do not process the source. For permitted but partial data set `"complete": false` (exit 2, `incomplete`). Never fill unknown counts with zero. The CLI checks local fields only and cannot verify source coverage.
 
 ## Record rules
 

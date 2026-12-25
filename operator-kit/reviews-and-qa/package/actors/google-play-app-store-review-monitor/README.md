@@ -1,6 +1,29 @@
 # Mobile incident desk
 
-Run after `python3 install.py "Installed tools"` from the extracted six-v2 root. Read stdout as a draft handoff. No action is sent.
+Run after `python3 install.py "Installed tools"` from `operator-kit/reviews-and-qa`. Read stdout as a draft handoff. No action is sent.
+
+## Prepare an authorized batch
+
+Use an authorized **reviews Dataset JSON** export. Match both platforms for one app pair, storefront scope and week using `store`, `appId`, `reviewId`, `date` and permitted original `text`. Reconcile both stores against the summary and expected delivery. A capped, filtered or change-only sample cannot establish full coverage. Deduplicate on `(store, appId, reviewId)` across storefronts. Resolve conflicting edits at the same cutoff before counting. Keep text and source IDs out of the CLI.
+
+- **shared-issue** — Have a reviewer code the original text using one symptom dictionary. Count distinct reviews per symptom per platform into `android` and `ios`. Three Android rows with one duplicate plus two iOS rows tagged login yield the first row below.
+- **translation-load** — A language reviewer must confirm the original language. `country` and `markets` identify storefronts. Even Google's `reviewerLanguage` reflects device settings and cannot establish text language. Join the outstanding translation register, group by confirmed language and take `capacity` from the same period's staffing plan. Two Android and one iOS outstanding French reviews for one slot yield the second row. HOLD unknown language or translation state.
+
+Copy the matching fixture outside the installation. Replace its `rows` with your local records and point the corresponding command below at that copy using `--input`. Each synthetic line below belongs in a separate file, in case order.
+
+**shared-issue**
+
+```json
+{"authorized": true, "complete": true, "rows": [{"id": "login", "android": 2, "ios": 2}]}
+```
+
+**translation-load**
+
+```json
+{"authorized": true, "complete": true, "rows": [{"id": "fr", "android": 2, "ios": 1, "capacity": 1}]}
+```
+
+**HOLD** if permission is uncertain. Do not process the source. For permitted but partial data set `"complete": false` (exit 2, `incomplete`). Never fill unknown counts with zero. The CLI checks local fields only and cannot verify source coverage.
 
 ## Record rules
 

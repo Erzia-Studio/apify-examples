@@ -55,6 +55,10 @@ with tempfile.TemporaryDirectory(prefix="clean install ") as tmp:
                 rows[1]["capturedAt"] = "2026-03-01T10:04:00Z"
         if case in ("industry", "routes"):
             check(dict(data, nextCursor="next"), "HOLD")
+            # Manual translation of the last page, even with every number present.
+            summary = {"status": "PARTIAL_LIMIT", "nextCursor": None}
+            check(dict(data, nextCursor=summary["nextCursor"],
+                       complete=summary["status"] == "SUCCESS_COMPLETE"), "HOLD")
             data["required"] = "62012" if case == "industry" else "Skilled Worker"
         if case in ("ladder", "refresh"):
             check(dict(data, rows=rows[:-1]), "HOLD")
