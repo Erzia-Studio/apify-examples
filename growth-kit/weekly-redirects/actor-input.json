@@ -1,0 +1,1 @@
+{"urls":[{"url":"https://old.example/products/a"},{"url":"https://old.example/products/b"}],"method":"GET","onlyProblems":false,"concurrency":10,"timeoutSeconds":8,"extractTitle":false}

@@ -1,0 +1,475 @@
+{
+  "name": "Detect new Shopify redirect regressions and report them in Slack",
+  "active": false,
+  "nodes": [
+    {
+      "id": "7c878186-349c-4c5e-b22b-b497898b63a3",
+      "name": "Manual demo",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -100,
+        220
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "ff0a11ff-a5b0-44fc-be12-17cac01fe379",
+      "name": "Monday 09 UTC",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -100,
+        410
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e756b391-2c82-4fe3-9acd-60735d63b1d2",
+      "name": "Settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        180,
+        320
+      ],
+      "parameters": {
+        "jsCode": "function validId(s){return typeof s==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(s);}\nfunction approvedUrl(value){\n // Exact path and case retained; exclude query strings, userinfo, fragments, and IP addresses.\n if(typeof value!=='string'||value.length>512||!/^https:\\/\\/(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}\\/[A-Za-z0-9._~%!$&'()*+,;=:@/-]*$/.test(value)||/%(?![A-Fa-f0-9]{2})/.test(value)||/\\/(?:\\.{1,2}|(?:%2e){1,2})(?:\\/|$)/i.test(value))throw Error('Enter exact, query-free, public HTTPS URLs.');\n return value;\n}\nfunction config(c){\n if(!['fixture','completed','live'].includes(c.mode)||!validId(c.key)||!validId(c.revision)||!Array.isArray(c.map)||c.map.length<1||c.map.length>25)throw Error('Invalid bounded migration configuration.');\n const rows=c.map.map(r=>({label:r.label,old_url:approvedUrl(r.old_url),expected_url:approvedUrl(r.expected_url)}));\n if(rows.some(r=>typeof r.label!=='string'||!/^route-[A-Za-z0-9_-]{1,30}$/.test(r.label))||new Set(rows.map(r=>r.label)).size!==rows.length||new Set(rows.map(r=>r.old_url)).size!==rows.length)throw Error('Use unique neutral route labels and unique old URLs.');\n if(c.mode==='live'&&(c.allowPaidActorStart!==true||typeof c.maxTotalChargeUsd!=='number'||!Number.isFinite(c.maxTotalChargeUsd)||c.maxTotalChargeUsd<=0||c.maxTotalChargeUsd>0.05||rows.some(r=>/\\.example\\//.test(r.old_url))||!/^C[A-Z0-9]{8,}$/.test(c.slackChannel||'')))throw Error('Live needs explicit paid opt-in, cap >0 and <=0.05, real authorized URLs and a Slack channel.');\n return {...c,map:rows,signature:JSON.stringify(rows.slice().sort((a,b)=>a.label.localeCompare(b.label)))};\n}\nfunction assess(c,packet,prev){\n const hold=(reason)=>({outcome:'HOLD',reason,issues:[],recoveries:[],next:null});\n if(!packet||packet.status!=='SUCCEEDED'||!validId(packet.runId)||packet.revision!==c.revision||!Array.isArray(packet.rows)||packet.rows.length!==c.map.length||packet.total!==c.map.length)return hold('run_or_coverage_unverified');\n if(typeof packet.finishedAt!=='string'||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(packet.finishedAt)||!Number.isFinite(Date.parse(packet.finishedAt))||new Date(packet.finishedAt).toISOString()!==packet.finishedAt)return hold('invalid_finished_at');\n if(prev){\n  if(prev.revision!==c.revision||prev.signature!==c.signature||!validId(prev.runId)||!prev.states||Object.keys(prev.states).length!==c.map.length||c.map.some(m=>!Object.hasOwn(prev.states,m.label)||!['match','broken','wrong_target'].includes(prev.states[m.label]))||!Number.isFinite(Date.parse(prev.finishedAt)))return hold('scope_changed_or_baseline_unverified');\n  if(Date.parse(packet.finishedAt)<=Date.parse(prev.finishedAt)||packet.runId===prev.runId)return hold('stale_or_replayed_run');\n }\n const rows=new Map();\n for(const r of packet.rows){if(!r||typeof r.url!=='string'||rows.has(r.url))return hold('duplicate_or_invalid_row');rows.set(r.url,r);}\n const states={};\n for(const m of c.map){\n  const r=rows.get(m.old_url); if(!r||r.error||(r.status!==404&&r.status!==410&&(!Number.isInteger(r.status)||r.status<200||r.status>=300)))return hold('missing_or_unverified_response');\n  if(r.status===404||r.status===410)states[m.label]='broken';\n  else{try{approvedUrl(r.finalUrl);}catch{return hold('invalid_final_url');}states[m.label]=r.finalUrl===m.expected_url?'match':'wrong_target';}\n }\n const issues=[],recoveries=[];if(prev)for(const label of Object.keys(states)){\n  if(prev.states[label]==='match'&&states[label]!=='match')issues.push({label,kind:states[label]});\n  if(prev.states[label]!=='match'&&states[label]==='match')recoveries.push(label);\n }\n return {outcome:!prev?'SEEDED':issues.length?'NEW_ISSUES':recoveries.length?'RECOVERED':'QUIET',issues,recoveries,next:{revision:c.revision,signature:c.signature,runId:packet.runId,finishedAt:packet.finishedAt,states}};\n}\n\nconst settings={mode:'fixture',key:'sample-migration',revision:'r1',allowPaidActorStart:false,maxTotalChargeUsd:0,slackChannel:'',map:[\n {label:'route-alpha',old_url:'https://old.example/products/a',expected_url:'https://new.example/products/a'},\n {label:'route-beta',old_url:'https://old.example/products/b',expected_url:'https://new.example/products/b'}\n],completed:null,previous:null};\nreturn [{json:config(settings)}];\n"
+      }
+    },
+    {
+      "id": "55fb41cd-1b3a-4764-ac6a-b53ed5ededf2",
+      "name": "Live authorized?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        420,
+        320
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "f2b5efd4-ae87-43aa-b418-fd7a3fdbf282",
+              "leftValue": "={{ $json.mode === 'live' ? 'yes' : 'no' }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b2509d21-1a4b-4639-97d4-a11cf7bc8184",
+      "name": "Run zero-network demo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        470
+      ],
+      "parameters": {
+        "jsCode": "function validId(s){return typeof s==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(s);}\nfunction approvedUrl(value){\n // Exact path and case retained; exclude query strings, userinfo, fragments, and IP addresses.\n if(typeof value!=='string'||value.length>512||!/^https:\\/\\/(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}\\/[A-Za-z0-9._~%!$&'()*+,;=:@/-]*$/.test(value)||/%(?![A-Fa-f0-9]{2})/.test(value)||/\\/(?:\\.{1,2}|(?:%2e){1,2})(?:\\/|$)/i.test(value))throw Error('Enter exact, query-free, public HTTPS URLs.');\n return value;\n}\nfunction config(c){\n if(!['fixture','completed','live'].includes(c.mode)||!validId(c.key)||!validId(c.revision)||!Array.isArray(c.map)||c.map.length<1||c.map.length>25)throw Error('Invalid bounded migration configuration.');\n const rows=c.map.map(r=>({label:r.label,old_url:approvedUrl(r.old_url),expected_url:approvedUrl(r.expected_url)}));\n if(rows.some(r=>typeof r.label!=='string'||!/^route-[A-Za-z0-9_-]{1,30}$/.test(r.label))||new Set(rows.map(r=>r.label)).size!==rows.length||new Set(rows.map(r=>r.old_url)).size!==rows.length)throw Error('Use unique neutral route labels and unique old URLs.');\n if(c.mode==='live'&&(c.allowPaidActorStart!==true||typeof c.maxTotalChargeUsd!=='number'||!Number.isFinite(c.maxTotalChargeUsd)||c.maxTotalChargeUsd<=0||c.maxTotalChargeUsd>0.05||rows.some(r=>/\\.example\\//.test(r.old_url))||!/^C[A-Z0-9]{8,}$/.test(c.slackChannel||'')))throw Error('Live needs explicit paid opt-in, cap >0 and <=0.05, real authorized URLs and a Slack channel.');\n return {...c,map:rows,signature:JSON.stringify(rows.slice().sort((a,b)=>a.label.localeCompare(b.label)))};\n}\nfunction assess(c,packet,prev){\n const hold=(reason)=>({outcome:'HOLD',reason,issues:[],recoveries:[],next:null});\n if(!packet||packet.status!=='SUCCEEDED'||!validId(packet.runId)||packet.revision!==c.revision||!Array.isArray(packet.rows)||packet.rows.length!==c.map.length||packet.total!==c.map.length)return hold('run_or_coverage_unverified');\n if(typeof packet.finishedAt!=='string'||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(packet.finishedAt)||!Number.isFinite(Date.parse(packet.finishedAt))||new Date(packet.finishedAt).toISOString()!==packet.finishedAt)return hold('invalid_finished_at');\n if(prev){\n  if(prev.revision!==c.revision||prev.signature!==c.signature||!validId(prev.runId)||!prev.states||Object.keys(prev.states).length!==c.map.length||c.map.some(m=>!Object.hasOwn(prev.states,m.label)||!['match','broken','wrong_target'].includes(prev.states[m.label]))||!Number.isFinite(Date.parse(prev.finishedAt)))return hold('scope_changed_or_baseline_unverified');\n  if(Date.parse(packet.finishedAt)<=Date.parse(prev.finishedAt)||packet.runId===prev.runId)return hold('stale_or_replayed_run');\n }\n const rows=new Map();\n for(const r of packet.rows){if(!r||typeof r.url!=='string'||rows.has(r.url))return hold('duplicate_or_invalid_row');rows.set(r.url,r);}\n const states={};\n for(const m of c.map){\n  const r=rows.get(m.old_url); if(!r||r.error||(r.status!==404&&r.status!==410&&(!Number.isInteger(r.status)||r.status<200||r.status>=300)))return hold('missing_or_unverified_response');\n  if(r.status===404||r.status===410)states[m.label]='broken';\n  else{try{approvedUrl(r.finalUrl);}catch{return hold('invalid_final_url');}states[m.label]=r.finalUrl===m.expected_url?'match':'wrong_target';}\n }\n const issues=[],recoveries=[];if(prev)for(const label of Object.keys(states)){\n  if(prev.states[label]==='match'&&states[label]!=='match')issues.push({label,kind:states[label]});\n  if(prev.states[label]!=='match'&&states[label]==='match')recoveries.push(label);\n }\n return {outcome:!prev?'SEEDED':issues.length?'NEW_ISSUES':recoveries.length?'RECOVERED':'QUIET',issues,recoveries,next:{revision:c.revision,signature:c.signature,runId:packet.runId,finishedAt:packet.finishedAt,states}};\n}\n\nconst c=$input.first().json;\nif(c.mode==='completed')return [{json:assess(c,c.completed,c.previous)}];\nconst packet=(i,status,subset=false)=>({revision:c.revision,runId:'demo'+i,status:'SUCCEEDED',finishedAt:'2026-12-01T00:0'+i+':00.000Z',total:subset?1:2,rows:c.map.slice(0,subset?1:2).map((m,index)=>({url:m.old_url,finalUrl:m.expected_url,status:index===0?status:200,error:null}))});\nconst result=[];let prev=null;\nfor(const p of [packet(1,200),packet(2,404),packet(3,404),packet(4,200,true),packet(5,200)]){\n const a=assess(c,p,prev);result.push(a.outcome);if(a.next)prev=a.next;\n}\nreturn [{json:{outcomes:result,networkRequests:0,persisted:false}}];\n"
+      }
+    },
+    {
+      "id": "d493b5d5-56d4-498a-b94c-9f143fa9af59",
+      "name": "Start one capped Actor run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        690,
+        250
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://api.apify.com/v2/actors/erzia~url-status-checker/runs?waitForFinish=50&timeout=45&maxTotalChargeUsd=' + encodeURIComponent($json.maxTotalChargeUsd) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({urls:$json.map.map(r=>({url:r.old_url})),method:'GET',onlyProblems:false,concurrency:10,timeoutSeconds:8,extractTitle:false}) }}",
+        "options": {
+          "timeout": 65000
+        }
+      }
+    },
+    {
+      "id": "a1067ce4-4722-40cc-aca4-767993edcc97",
+      "name": "Require succeeded run",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        930,
+        250
+      ],
+      "parameters": {
+        "jsCode": "function validId(s){return typeof s==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(s);}\nfunction approvedUrl(value){\n // Exact path and case retained; exclude query strings, userinfo, fragments, and IP addresses.\n if(typeof value!=='string'||value.length>512||!/^https:\\/\\/(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}\\/[A-Za-z0-9._~%!$&'()*+,;=:@/-]*$/.test(value)||/%(?![A-Fa-f0-9]{2})/.test(value)||/\\/(?:\\.{1,2}|(?:%2e){1,2})(?:\\/|$)/i.test(value))throw Error('Enter exact, query-free, public HTTPS URLs.');\n return value;\n}\nfunction config(c){\n if(!['fixture','completed','live'].includes(c.mode)||!validId(c.key)||!validId(c.revision)||!Array.isArray(c.map)||c.map.length<1||c.map.length>25)throw Error('Invalid bounded migration configuration.');\n const rows=c.map.map(r=>({label:r.label,old_url:approvedUrl(r.old_url),expected_url:approvedUrl(r.expected_url)}));\n if(rows.some(r=>typeof r.label!=='string'||!/^route-[A-Za-z0-9_-]{1,30}$/.test(r.label))||new Set(rows.map(r=>r.label)).size!==rows.length||new Set(rows.map(r=>r.old_url)).size!==rows.length)throw Error('Use unique neutral route labels and unique old URLs.');\n if(c.mode==='live'&&(c.allowPaidActorStart!==true||typeof c.maxTotalChargeUsd!=='number'||!Number.isFinite(c.maxTotalChargeUsd)||c.maxTotalChargeUsd<=0||c.maxTotalChargeUsd>0.05||rows.some(r=>/\\.example\\//.test(r.old_url))||!/^C[A-Z0-9]{8,}$/.test(c.slackChannel||'')))throw Error('Live needs explicit paid opt-in, cap >0 and <=0.05, real authorized URLs and a Slack channel.');\n return {...c,map:rows,signature:JSON.stringify(rows.slice().sort((a,b)=>a.label.localeCompare(b.label)))};\n}\nfunction assess(c,packet,prev){\n const hold=(reason)=>({outcome:'HOLD',reason,issues:[],recoveries:[],next:null});\n if(!packet||packet.status!=='SUCCEEDED'||!validId(packet.runId)||packet.revision!==c.revision||!Array.isArray(packet.rows)||packet.rows.length!==c.map.length||packet.total!==c.map.length)return hold('run_or_coverage_unverified');\n if(typeof packet.finishedAt!=='string'||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(packet.finishedAt)||!Number.isFinite(Date.parse(packet.finishedAt))||new Date(packet.finishedAt).toISOString()!==packet.finishedAt)return hold('invalid_finished_at');\n if(prev){\n  if(prev.revision!==c.revision||prev.signature!==c.signature||!validId(prev.runId)||!prev.states||Object.keys(prev.states).length!==c.map.length||c.map.some(m=>!Object.hasOwn(prev.states,m.label)||!['match','broken','wrong_target'].includes(prev.states[m.label]))||!Number.isFinite(Date.parse(prev.finishedAt)))return hold('scope_changed_or_baseline_unverified');\n  if(Date.parse(packet.finishedAt)<=Date.parse(prev.finishedAt)||packet.runId===prev.runId)return hold('stale_or_replayed_run');\n }\n const rows=new Map();\n for(const r of packet.rows){if(!r||typeof r.url!=='string'||rows.has(r.url))return hold('duplicate_or_invalid_row');rows.set(r.url,r);}\n const states={};\n for(const m of c.map){\n  const r=rows.get(m.old_url); if(!r||r.error||(r.status!==404&&r.status!==410&&(!Number.isInteger(r.status)||r.status<200||r.status>=300)))return hold('missing_or_unverified_response');\n  if(r.status===404||r.status===410)states[m.label]='broken';\n  else{try{approvedUrl(r.finalUrl);}catch{return hold('invalid_final_url');}states[m.label]=r.finalUrl===m.expected_url?'match':'wrong_target';}\n }\n const issues=[],recoveries=[];if(prev)for(const label of Object.keys(states)){\n  if(prev.states[label]==='match'&&states[label]!=='match')issues.push({label,kind:states[label]});\n  if(prev.states[label]!=='match'&&states[label]==='match')recoveries.push(label);\n }\n return {outcome:!prev?'SEEDED':issues.length?'NEW_ISSUES':recoveries.length?'RECOVERED':'QUIET',issues,recoveries,next:{revision:c.revision,signature:c.signature,runId:packet.runId,finishedAt:packet.finishedAt,states}};\n}\n\nconst r=$input.first().json.data;\nif(!r||r.status!=='SUCCEEDED'||!validId(r.id)||!validId(r.defaultDatasetId))throw Error('Run failed or is not terminal. Inspect it in Apify; this workflow will not repeat the POST.');\nreturn [{json:r}];\n"
+      }
+    },
+    {
+      "id": "1b6f3fcc-ffbb-4e6c-ad31-40948852a622",
+      "name": "Fetch one bounded Dataset page",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1160,
+        250
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.apify.com/v2/datasets/' + encodeURIComponent($json.defaultDatasetId) + '/items?format=json&limit=26' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 65000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "4329501e-0f74-4d01-9abd-89f191a9da0f",
+      "name": "Compare to durable complete scan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1410,
+        250
+      ],
+      "parameters": {
+        "jsCode": "function validId(s){return typeof s==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(s);}\nfunction approvedUrl(value){\n // Exact path and case retained; exclude query strings, userinfo, fragments, and IP addresses.\n if(typeof value!=='string'||value.length>512||!/^https:\\/\\/(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}\\/[A-Za-z0-9._~%!$&'()*+,;=:@/-]*$/.test(value)||/%(?![A-Fa-f0-9]{2})/.test(value)||/\\/(?:\\.{1,2}|(?:%2e){1,2})(?:\\/|$)/i.test(value))throw Error('Enter exact, query-free, public HTTPS URLs.');\n return value;\n}\nfunction config(c){\n if(!['fixture','completed','live'].includes(c.mode)||!validId(c.key)||!validId(c.revision)||!Array.isArray(c.map)||c.map.length<1||c.map.length>25)throw Error('Invalid bounded migration configuration.');\n const rows=c.map.map(r=>({label:r.label,old_url:approvedUrl(r.old_url),expected_url:approvedUrl(r.expected_url)}));\n if(rows.some(r=>typeof r.label!=='string'||!/^route-[A-Za-z0-9_-]{1,30}$/.test(r.label))||new Set(rows.map(r=>r.label)).size!==rows.length||new Set(rows.map(r=>r.old_url)).size!==rows.length)throw Error('Use unique neutral route labels and unique old URLs.');\n if(c.mode==='live'&&(c.allowPaidActorStart!==true||typeof c.maxTotalChargeUsd!=='number'||!Number.isFinite(c.maxTotalChargeUsd)||c.maxTotalChargeUsd<=0||c.maxTotalChargeUsd>0.05||rows.some(r=>/\\.example\\//.test(r.old_url))||!/^C[A-Z0-9]{8,}$/.test(c.slackChannel||'')))throw Error('Live needs explicit paid opt-in, cap >0 and <=0.05, real authorized URLs and a Slack channel.');\n return {...c,map:rows,signature:JSON.stringify(rows.slice().sort((a,b)=>a.label.localeCompare(b.label)))};\n}\nfunction assess(c,packet,prev){\n const hold=(reason)=>({outcome:'HOLD',reason,issues:[],recoveries:[],next:null});\n if(!packet||packet.status!=='SUCCEEDED'||!validId(packet.runId)||packet.revision!==c.revision||!Array.isArray(packet.rows)||packet.rows.length!==c.map.length||packet.total!==c.map.length)return hold('run_or_coverage_unverified');\n if(typeof packet.finishedAt!=='string'||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(packet.finishedAt)||!Number.isFinite(Date.parse(packet.finishedAt))||new Date(packet.finishedAt).toISOString()!==packet.finishedAt)return hold('invalid_finished_at');\n if(prev){\n  if(prev.revision!==c.revision||prev.signature!==c.signature||!validId(prev.runId)||!prev.states||Object.keys(prev.states).length!==c.map.length||c.map.some(m=>!Object.hasOwn(prev.states,m.label)||!['match','broken','wrong_target'].includes(prev.states[m.label]))||!Number.isFinite(Date.parse(prev.finishedAt)))return hold('scope_changed_or_baseline_unverified');\n  if(Date.parse(packet.finishedAt)<=Date.parse(prev.finishedAt)||packet.runId===prev.runId)return hold('stale_or_replayed_run');\n }\n const rows=new Map();\n for(const r of packet.rows){if(!r||typeof r.url!=='string'||rows.has(r.url))return hold('duplicate_or_invalid_row');rows.set(r.url,r);}\n const states={};\n for(const m of c.map){\n  const r=rows.get(m.old_url); if(!r||r.error||(r.status!==404&&r.status!==410&&(!Number.isInteger(r.status)||r.status<200||r.status>=300)))return hold('missing_or_unverified_response');\n  if(r.status===404||r.status===410)states[m.label]='broken';\n  else{try{approvedUrl(r.finalUrl);}catch{return hold('invalid_final_url');}states[m.label]=r.finalUrl===m.expected_url?'match':'wrong_target';}\n }\n const issues=[],recoveries=[];if(prev)for(const label of Object.keys(states)){\n  if(prev.states[label]==='match'&&states[label]!=='match')issues.push({label,kind:states[label]});\n  if(prev.states[label]!=='match'&&states[label]==='match')recoveries.push(label);\n }\n return {outcome:!prev?'SEEDED':issues.length?'NEW_ISSUES':recoveries.length?'RECOVERED':'QUIET',issues,recoveries,next:{revision:c.revision,signature:c.signature,runId:packet.runId,finishedAt:packet.finishedAt,states}};\n}\n\nconst c=$('Settings').first().json,r=$('Require succeeded run').first().json,d=$input.first().json;\nconst raw=d.headers?.['x-apify-pagination-total'];\nconst total=typeof raw==='string'&&/^[0-9]{1,3}$/.test(raw)?Number(raw):typeof raw==='number'?raw:null;\nconst all=$getWorkflowStaticData('global').redirectBaselines??{};\nconst prev=Object.hasOwn(all,c.key)?all[c.key]:null;\nconst a=assess(c,{status:r.status,runId:r.id,finishedAt:r.finishedAt,revision:c.revision,rows:d.body,total},prev);\nreturn [{json:{...a,previousId:prev?.runId??null}}];\n"
+      }
+    },
+    {
+      "id": "473697ee-e8be-4b56-8454-3da2a35094f0",
+      "name": "Send only new confirmed issues?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1650,
+        250
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "962c19a7-0852-4e4e-bfc7-d726a6d979ce",
+              "leftValue": "={{ $json.outcome === 'NEW_ISSUES' ? 'yes' : 'no' }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7e96a301-020b-4e7b-a1a2-b7d4d585a2c3",
+      "name": "Post private Slack digest",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1900,
+        170
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://slack.com/api/chat.postMessage",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({channel:$('Settings').first().json.slackChannel,text:'Shopify migration '+$('Settings').first().json.key+' · run '+$json.next.runId+' | New confirmed issues: '+$json.issues.map(i=>i.label+' ('+i.kind+')').join(', ')+' | Recovered: '+($json.recoveries.join(', ')||'none'),unfurl_links:false,unfurl_media:false}) }}",
+        "options": {
+          "timeout": 65000
+        }
+      }
+    },
+    {
+      "id": "c05f8af0-bea7-4015-b038-1393f76833a8",
+      "name": "Require Slack confirmation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2130,
+        170
+      ],
+      "parameters": {
+        "jsCode": "\nif($input.first().json.ok!==true)throw Error('Slack rejected delivery; baseline retained.');\nreturn [{json:$('Compare to durable complete scan').first().json}];\n"
+      }
+    },
+    {
+      "id": "8220a2b3-b2f1-477d-acb5-1ebce178be19",
+      "name": "Commit only accepted state",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2370,
+        350
+      ],
+      "parameters": {
+        "jsCode": "\nconst c=$('Settings').first().json,a=$input.first().json;\nif(!a.next)return [{json:{outcome:a.outcome,reason:a.reason,updated:false}}];\nconst data=$getWorkflowStaticData('global'),all=data.redirectBaselines??{};\nconst prev=Object.hasOwn(all,c.key)?all[c.key]:null;\nif((prev?.runId??null)!==a.previousId)throw Error('Concurrent baseline change; operator must inspect and rerun manually.');\ndata.redirectBaselines={...all,[c.key]:a.next};\nreturn [{json:{outcome:a.outcome,issues:a.issues,recoveries:a.recoveries,updated:true}}];\n"
+      }
+    },
+    {
+      "id": "1e3d5b90-0cb8-4f78-ac89-4ad09acc7aee",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -120,
+        -510
+      ],
+      "parameters": {
+        "width": 500,
+        "height": 340,
+        "color": 1,
+        "content": "## Shopify redirect regression digest\n### How it works\nMonitor a signed-off Shopify redirect map and report newly broken or misdirected routes in Slack. The first complete scan seeds a baseline without alerting. Missing or duplicate rows, unverified HTTP results and stale runs stop the entire comparison.\n\n### Setup\nRun the manual synthetic demo before binding credentials. Then configure a real authorized map, set the workflow to live, opt into a capped paid Apify run, and bind Header Auth credentials only in the HTTP nodes. Use a durable n8n instance, one running execution, and one workflow copy per migration.\n\n### Customization\nUse neutral route labels. Slack receives labels and categories, not URLs. Keep the workflow inactive until the configuration is reviewed."
+      }
+    },
+    {
+      "id": "2bf6075e-2690-4f21-bd20-3e5db04b578d",
+      "name": "Review config",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        130,
+        -70
+      ],
+      "parameters": {
+        "width": 390,
+        "height": 170,
+        "color": 7,
+        "content": "## 1 · Scope and cost\nEdit Settings. Approved targets stay local. Only old URLs go to Apify. Cap is sent as a run query parameter; no retries on POST. Set live mode plus explicit paid consent to run."
+      }
+    },
+    {
+      "id": "9b4d089c-18e9-402b-bf4b-d7d920f80068",
+      "name": "Review transport",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        770,
+        -70
+      ],
+      "parameters": {
+        "width": 480,
+        "height": 170,
+        "color": 7,
+        "content": "## 2 · Obtain one complete observation\nWaited run response must already succeed. Check the dataset total and one-to-one coverage. Long runs stop without starting another. Bind Apify Header Auth only to the Apify nodes."
+      }
+    },
+    {
+      "id": "01c332e5-9c7f-48e2-989a-0b63e829eb03",
+      "name": "Review state",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1460,
+        -70
+      ],
+      "parameters": {
+        "width": 470,
+        "height": 180,
+        "color": 7,
+        "content": "## 3 · Preserve the last complete state\nSeed quietly. Report only newly confirmed broken or wrong-target routes; record recoveries separately. Advance state after Slack confirms or when no alert is needed. Use one active scheduled execution at a time."
+      }
+    },
+    {
+      "id": "09b7cbf0-3b9d-41d2-b6d2-8f96a3e5ee87",
+      "name": "Review fixtures",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        670,
+        620
+      ],
+      "parameters": {
+        "width": 460,
+        "height": 150,
+        "color": 7,
+        "content": "## Manual fixtures do not make network requests\nExpect SEEDED, NEW_ISSUES, QUIET, HOLD and RECOVERED in order. Completed mode is also local-only and does not persist or send Slack."
+      }
+    }
+  ],
+  "connections": {
+    "Manual demo": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Monday 09 UTC": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Live authorized?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Live authorized?": {
+      "main": [
+        [
+          {
+            "node": "Start one capped Actor run",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run zero-network demo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start one capped Actor run": {
+      "main": [
+        [
+          {
+            "node": "Require succeeded run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Require succeeded run": {
+      "main": [
+        [
+          {
+            "node": "Fetch one bounded Dataset page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch one bounded Dataset page": {
+      "main": [
+        [
+          {
+            "node": "Compare to durable complete scan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare to durable complete scan": {
+      "main": [
+        [
+          {
+            "node": "Send only new confirmed issues?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send only new confirmed issues?": {
+      "main": [
+        [
+          {
+            "node": "Post private Slack digest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Commit only accepted state",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post private Slack digest": {
+      "main": [
+        [
+          {
+            "node": "Require Slack confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Require Slack confirmation": {
+      "main": [
+        [
+          {
+            "node": "Commit only accepted state",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {}
+}
