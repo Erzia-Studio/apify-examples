@@ -8,7 +8,7 @@ Use this when a signed-off price list goes to a partner and you need a release d
 
 1. Open [Subscription Catalog Price QA](https://apify.com/erzia/subscription-catalog-price-qa). Copy `asOf` and `observations` from the synthetic [input.json](input.json) into the corresponding Input fields. The sample is normalized JSON, not a CSV upload.
 
-2. Before starting, review the Actor’s live Pricing tab and your run’s memory and spending limit. At the observed Free-tier rate, one 1 GB start is $0.002 and each emitted row is $0.001: three rows cost $0.005 in Actor events. Your Apify plan may have separate charges.
+2. Before starting, review the [Actor’s current pricing](https://apify.com/erzia/subscription-catalog-price-qa/pricing) and set a run spending limit. The listed events are $0.002 per start plus $0.001 per billed result. For example, one start and three billed results total $0.005 in Actor events. The synthetic output below is not a billing receipt.
 
 3. After a complete run, open the Dataset and inspect `comparisons.partner_catalog`. US Pro flags `regular_price`; GB Pro flags `billing_period` and leaves `regular_price` unknown. US Starter shows no detected differences but remains incomplete because promotion fields were omitted. Incomplete does not mean approved.
 
