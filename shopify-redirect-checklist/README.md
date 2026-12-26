@@ -6,6 +6,8 @@ Example: `/old-coffee â†’ /products/coffee` (200): expected target. `/old-tea â†
 
 ## Try the audit without an account
 
+**Check your own redirects.** [Download the local checker ZIP](https://raw.githubusercontent.com/Erzia-Studio/apify-examples/refs/heads/main/shopify-redirect-checklist/shopify-redirect-qa-local.zip), unzip it and open `index.html`. Compare your approved map with one full Dataset JSON export to catch wrong destinations even at HTTP 200. Both files stay in your browser.
+
 Download the [offline demo ZIP](quick-demo/shopify-redirect-qa-demo.zip), unzip it, and open `index.html`. Reveal the five-link audit: one URL returns 200 at the wrong destination, one is correct, one is broken, and two are unverified. The demo uses synthetic data and makes no requests. See the [sample audit CSV](quick-demo/sample-audit.csv) for the findings.
 
 ## Open the ready-to-copy Apify example
